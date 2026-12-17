@@ -5,7 +5,7 @@ The library starts as one repo with hard boundaries: `components/<name>` has its
 ```
 git clone https://github.com/gerardrecinto/ai-accelerator-firmware-library && cd ai-accelerator-firmware-library
 docker build -t aiafl:dev .
-docker run --rm -v "$PWD":/work aiafl:dev bash -c '
+docker run --rm --user "$(id -u):$(id -g)" -e HOME=/tmp -v "$PWD":/work aiafl:dev bash -c '
   tools/split_repos.sh /tmp/split &&
   python3 tools/sdk.py manifest --repos /tmp/split --out /tmp/split-manifest.json &&
   python3 tools/sdk.py verify /tmp/split-manifest.json &&

@@ -4,7 +4,7 @@ Small patches are best. Before you open one:
 
 ```
 docker build -t aiafl:dev .
-docker run --rm -v "$PWD":/work aiafl:dev tools/lanes.sh all
+docker run --rm --user "$(id -u):$(id -g)" -e HOME=/tmp -v "$PWD":/work aiafl:dev tools/lanes.sh all
 ```
 If it is red, say which lane in the pull request.
 

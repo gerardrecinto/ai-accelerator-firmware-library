@@ -1,0 +1,11 @@
+.git
+.github
+build
+artifacts
+**/__pycache__
+**/*.pyc
+.pytest_cache
+dashboard/db.sqlite3
+site
+regress/report.*
+node_modules

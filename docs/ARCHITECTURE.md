@@ -19,7 +19,10 @@ flowchart TB
   fw -->|program regs| hw
   hw -->|IRQ line| fw
   fw -->|completion ring| comm --> drv
-  classDef a fill:#ffd6e0,stroke:#c2185b,color:#000;classDef b fill:#d6f5e3,stroke:#1b8a4b,color:#000;classDef c fill:#d6e6ff,stroke:#1a56c4,color:#000;classDef d fill:#fff1c2,stroke:#b58105,color:#000;
+  classDef a fill:#ffd6e0,stroke:#c2185b,color:#000
+  classDef b fill:#d6f5e3,stroke:#1b8a4b,color:#000
+  classDef c fill:#d6e6ff,stroke:#1a56c4,color:#000
+  classDef d fill:#fff1c2,stroke:#b58105,color:#000
 ```
 
 ## The four components
@@ -54,7 +57,10 @@ flowchart LR
   gate --> all[all lanes + coverage + lab]:::b --> pkg[package]:::c --> pub[(immutable artifact repo)]:::b
   pub --> lkg[last-known-good.json]:::a
   gate -.->|reject| rej[rejected/ report]:::a
-  classDef a fill:#ffd6e0,stroke:#c2185b,color:#000;classDef b fill:#d6f5e3,stroke:#1b8a4b,color:#000;classDef c fill:#d6e6ff,stroke:#1a56c4,color:#000;classDef d fill:#fff1c2,stroke:#b58105,color:#000;
+  classDef a fill:#ffd6e0,stroke:#c2185b,color:#000
+  classDef b fill:#d6f5e3,stroke:#1b8a4b,color:#000
+  classDef c fill:#d6e6ff,stroke:#1a56c4,color:#000
+  classDef d fill:#fff1c2,stroke:#b58105,color:#000
 ```
 
 - Host builds: CMake + Ninja (`CMakeLists.txt`, one `CMakeLists.txt` per component). Options: `-DACCEL_SANITIZE=address,undefined|thread`, `-DACCEL_COVERAGE=gcc|llvm`.

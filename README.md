@@ -13,7 +13,7 @@ The hardware is a model written for this repo. It is not any vendor's chip, and 
 
 ```
 git clone https://github.com/gerardrecinto/ai-accelerator-firmware-library && cd ai-accelerator-firmware-library
-docker build -t aiafl:dev . && docker run --rm -v "$PWD":/work aiafl:dev tools/lanes.sh qemu
+docker build -t aiafl:dev . && docker run --rm --user "$(id -u):$(id -g)" -e HOME=/tmp -v "$PWD":/work aiafl:dev tools/lanes.sh qemu
 ```
 The first build downloads the toolchain (a few minutes). The second command builds the firmware and boots it on QEMU. You should end with:
 ```
@@ -21,7 +21,7 @@ The first build downloads the toolchain (a few minutes). The second command buil
 [PASS] matvec via irq completion
 HWTEST: 25/25 passed
 ```
-Everything runs in the container, the same on Linux and Apple Silicon. Run all lanes: `docker run --rm -v "$PWD":/work aiafl:dev tools/lanes.sh all` (about a minute after the build).
+Everything runs in the container, the same on Linux and Apple Silicon. Run all lanes: `docker run --rm --user "$(id -u):$(id -g)" -e HOME=/tmp -v "$PWD":/work aiafl:dev tools/lanes.sh all` (about a minute after the build).
 
 ## What is in it
 
@@ -45,7 +45,10 @@ Everything runs in the container, the same on Linux and Apple Silicon. Run all l
 flowchart LR
   app[devmgr C++]:::d --> drv[driver-if]:::c --> comm[comm-fw rings + DMA]:::b --> fw[control-fw]:::a --> hw[engine model]:::a
   hw -. IRQ .-> fw
-  classDef a fill:#ffd6e0,stroke:#c2185b,color:#000;classDef b fill:#d6f5e3,stroke:#1b8a4b,color:#000;classDef c fill:#d6e6ff,stroke:#1a56c4,color:#000;classDef d fill:#fff1c2,stroke:#b58105,color:#000;
+  classDef a fill:#ffd6e0,stroke:#c2185b,color:#000
+  classDef b fill:#d6f5e3,stroke:#1b8a4b,color:#000
+  classDef c fill:#d6e6ff,stroke:#1a56c4,color:#000
+  classDef d fill:#fff1c2,stroke:#b58105,color:#000
 ```
 More in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
@@ -71,7 +74,7 @@ Eleven modules, easy to hard. Each has a colored diagram, a short idea, a memory
 modules/check.sh 01             # grades your fix, exercise fails until you fix it
 modules/check.sh 01 solution    # reference solution
 ```
-Inside the container: `docker run --rm -it -v "$PWD":/work aiafl:dev bash`. A [seven-day plan](docs/ROADMAP_7_DAY.md) and an [interview guide](docs/INTERVIEW_GUIDE.md) tie it together.
+Inside the container: `docker run --rm -it --user "$(id -u):$(id -g)" -e HOME=/tmp -v "$PWD":/work aiafl:dev bash`. A [seven-day plan](docs/ROADMAP_7_DAY.md) and an [interview guide](docs/INTERVIEW_GUIDE.md) tie it together.
 
 ## What was checked, and how
 

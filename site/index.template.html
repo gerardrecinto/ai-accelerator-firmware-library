@@ -15,7 +15,7 @@
 <span class="eyebrow"><b></b>Real firmware on QEMU. Simulated hardware, said plainly.</span>
 <h1>Firmware, CI/CD and regressions you can <em>break and fix.</em></h1>
 <p class="lead">A simulated AI accelerator SDK: C firmware on a Cortex-M3, a C++ host layer, four versioned components, pipelines, and 11 modules where something is broken on purpose.</p>
-<div class="row"><div class="pill"><span>docker build -t aiafl:dev . &amp;&amp; docker run --rm -v "$PWD":/work aiafl:dev tools/lanes.sh qemu</span><button type="button" data-copy="docker build -t aiafl:dev . && docker run --rm -v &quot;$PWD&quot;:/work aiafl:dev tools/lanes.sh qemu">Copy</button></div>
+<div class="row"><div class="pill"><span>docker build -t aiafl:dev . &amp;&amp; docker run --rm --user "$(id -u):$(id -g)" -e HOME=/tmp -v "$PWD":/work aiafl:dev tools/lanes.sh qemu</span><button type="button" data-copy="docker build -t aiafl:dev . && docker run --rm --user &quot;$(id -u):$(id -g)&quot; -e HOME=/tmp -v &quot;$PWD&quot;:/work aiafl:dev tools/lanes.sh qemu">Copy</button></div>
 <a class="btn p" href="{{REPO}}#try-it-two-commands">Run it</a><a class="btn" href="{{REPO}}">Source</a></div></div>
 <div><div class="term rv" id="term"><div class="bar"><i></i><i></i><i></i><div class="tabs"><button type="button" aria-selected="true">qemu-system-arm mps2-an385</button></div></div><pre id="tp" aria-live="polite"></pre></div>
 <p class="sub" style="margin:12px 2px 0;font-size:14px">The real output of the firmware tests, booted on QEMU.</p></div></div></header>

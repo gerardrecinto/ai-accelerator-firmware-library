@@ -64,6 +64,6 @@ IMAGE ?= aiafl:dev
 docker-build:
 	docker build -t $(IMAGE) .
 docker-shell: docker-build
-	docker run --rm -it -v "$(CURDIR)":/work $(IMAGE) bash
+	docker run --rm -it --user "$$(id -u):$$(id -g)" -e HOME=/tmp -v "$(CURDIR)":/work $(IMAGE) bash
 docker-test: docker-build
-	docker run --rm -v "$(CURDIR)":/work $(IMAGE) tools/lanes.sh all
+	docker run --rm --user "$$(id -u):$$(id -g)" -e HOME=/tmp -v "$(CURDIR)":/work $(IMAGE) tools/lanes.sh all

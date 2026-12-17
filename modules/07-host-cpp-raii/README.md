@@ -7,7 +7,10 @@ flowchart LR
   mgr[DeviceManager]:::d -->|owns| w
   mgr -->|worker thread| q[(request queue)]:::b
   mgr -->|posts| board[CompletionBoard + mutex]:::a
-  classDef a fill:#ffd6e0,stroke:#c2185b,color:#000;classDef b fill:#d6f5e3,stroke:#1b8a4b,color:#000;classDef c fill:#d6e6ff,stroke:#1a56c4,color:#000;classDef d fill:#fff1c2,stroke:#b58105,color:#000;
+  classDef a fill:#ffd6e0,stroke:#c2185b,color:#000
+  classDef b fill:#d6f5e3,stroke:#1b8a4b,color:#000
+  classDef c fill:#d6e6ff,stroke:#1a56c4,color:#000
+  classDef d fill:#fff1c2,stroke:#b58105,color:#000
 ```
 
 ## The idea
