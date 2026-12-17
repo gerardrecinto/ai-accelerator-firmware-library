@@ -65,9 +65,9 @@ lane_cppcheck() {
 }
 
 lane_qemu() {
-    make fw
-    python3 tools/qemu_run.py build/qemu/hwtest.elf --capture "$OUT/hwtest.log" --quiet
-    grep HWTEST "$OUT/hwtest.log"
+    set -o pipefail
+    make -s fw
+    python3 tools/qemu_run.py build/qemu/hwtest.elf --timeout 20 --capture "$OUT/hwtest.log" | grep -v "^\[fw\]"
 }
 
 lane_api() { python3 tools/sdk.py api-check; }

@@ -124,15 +124,17 @@ def make_history(rev, patch_ids, dest):
 
 
 def predicate(repo, excluded, lanes):
-    """True if the tree at the current commit passes. Reverse-applies known culprits first."""
-    applied = []
+    """True if the tree at the current commit passes.
+
+    Known culprits are reverse-applied first so the next bisect round looks for a
+    different bug. Commits older than a culprit do not contain it: its reverse
+    patch does not apply there, and nothing needs to be undone.
+    """
     for diff in excluded:
-        p = subprocess.run(["git", "apply", "-R", "-"], input=diff, text=True, cwd=repo, capture_output=True)
-        if p.returncode != 0:
-            for d in reversed(applied):
-                subprocess.run(["git", "apply", "-"], input=d, text=True, cwd=repo)
-            return None  # cannot test this commit: bisect skip
-        applied.append(diff)
+        check = subprocess.run(["git", "apply", "-R", "--check", "-"], input=diff, text=True, cwd=repo,
+                               capture_output=True)
+        if check.returncode == 0:
+            subprocess.run(["git", "apply", "-R", "-"], input=diff, text=True, cwd=repo, check=True)
     res = run_lanes.run(lanes, cwd=repo, jobs=4)
     ok = all(r["status"] == "pass" for r in res.values())
     git("checkout", "-q", "--", ".", cwd=repo)
@@ -147,14 +149,14 @@ def bisect_once(repo, good, bad, excluded, lanes):
         cur = git("rev-parse", "HEAD", cwd=repo).stdout.strip()
         ok = predicate(repo, excluded, lanes)
         steps += 1
-        verdict = "skip" if ok is None else ("good" if ok else "bad")
+        verdict = "good" if ok else "bad"
         out = git("bisect", verdict, cwd=repo).stdout
         if "is the first bad commit" in out:
             first = out.split()[0]
-            git("bisect", "reset", "-q", cwd=repo)
+            git("bisect", "reset", "-q", cwd=repo, check=False)
             return first, steps
         if steps > 40:
-            git("bisect", "reset", "-q", cwd=repo)
+            git("bisect", "reset", "-q", cwd=repo, check=False)
             return None, steps
 
 
