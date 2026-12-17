@@ -13,7 +13,8 @@ INC = -Icomponents/comm-fw/include -Icomponents/control-fw/include \
       -Icomponents/driver-if/include -Itests/hw
 CPU = -mcpu=cortex-m3 -mthumb
 CFLAGS = $(CPU) -std=c11 -g $(OPT) -Wall -Wextra -Werror $(INC) \
-         -ffunction-sections -fdata-sections -DACCEL_TARGET_MMIO=0x21F00000u
+         -ffunction-sections -fdata-sections -DACCEL_TARGET_MMIO=0x21F00000u \
+         -MMD -MP
 LDFLAGS = $(CPU) -nostartfiles -specs=nano.specs -specs=nosys.specs \
           -Tplatform/qemu-mps2/linker.ld -Wl,--gc-sections -Wl,-Map=$(BUILD)/hwtest.map
 
@@ -34,6 +35,9 @@ OBJ = $(patsubst %.c,$(BUILD)/%.o,$(SRC))
 QEMU_ARGS = -M mps2-an385 -cpu cortex-m3 -nographic -semihosting-config enable=on,target=native
 
 .PHONY: fw qemu-run size clean
+
+# header changes must rebuild objects: -MMD writes .d files, include them
+-include $(OBJ:.o=.d)
 
 fw: $(BUILD)/hwtest.elf
 

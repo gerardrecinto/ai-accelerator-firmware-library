@@ -257,8 +257,9 @@ def main():
                 singles[pid] = f.result()
         for p in patches:
             bad = [l for l, r in singles[p["id"]].items() if r["status"] == "fail"]
-            exp = p.get("expect_lanes", [])
-            note = "" if set(bad) == set(exp) else "   (expected %s)" % ",".join(exp)
+            exp = set(p.get("expect_lanes", []))
+            ok = exp <= set(bad) <= exp | set(p.get("flaky_lanes", []))
+            note = "" if ok else "   (expected %s)" % ",".join(sorted(exp))
             print("%-34s fails: %s%s" % (p["id"], ",".join(bad) or "none", note))
 
         combos = {}
