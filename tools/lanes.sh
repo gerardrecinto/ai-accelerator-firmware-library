@@ -17,7 +17,9 @@ lane_unit()  { cfg build/unit; ctest --test-dir build/unit --output-on-failure; 
 lane_asan()  { cfg build/asan -DACCEL_SANITIZE=address,undefined
                ASAN_OPTIONS=detect_leaks=1 ctest --test-dir build/asan --output-on-failure; }
 lane_tsan()  { cfg build/tsan -DACCEL_SANITIZE=thread
-               TSAN_OPTIONS=halt_on_error=1 ctest --test-dir build/tsan --output-on-failure; }
+               TSAN_OPTIONS=halt_on_error=1 ctest --test-dir build/tsan --output-on-failure | tee /tmp/tsan.$$ \
+               || { grep -q "unexpected memory mapping" /tmp/tsan.$$ &&
+                    echo "hint: this Linux host has high ASLR entropy. Run: sudo sysctl vm.mmap_rnd_bits=28"; return 1; }; }
 
 lane_gcov() {
     cfg build/gcov -DACCEL_COVERAGE=gcc

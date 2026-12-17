@@ -18,6 +18,7 @@ Read this before you quote a number from this repo.
 - Verified: Ubuntu 24.04 container on arm64 (Apple Silicon via Docker Desktop). The image is multi-arch, so Linux x86_64 should work the same; x86_64 has not been run here.
 - Host-only builds outside Docker need gcc or clang, CMake, Ninja, cmocka and GoogleTest. The ARM and QEMU lanes need the Docker image.
 - Windows is not tested.
+- ThreadSanitizer fails with `unexpected memory mapping` on Linux hosts whose kernel uses 32 bits of ASLR entropy (found on the GitHub runner). Fix on the host: `sudo sysctl vm.mmap_rnd_bits=28`. The CI workflow does this. Docker Desktop on a Mac does not hit it.
 - Sanitizer lanes use the container's GCC 13. TSan and ASan cannot be combined, so they are separate lanes.
 
 **CI**
