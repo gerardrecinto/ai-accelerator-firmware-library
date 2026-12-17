@@ -1,0 +1,13 @@
+diff --git a/components/comm-fw/src/ringbuf.c b/components/comm-fw/src/ringbuf.c
+index 0cef63f..ab41d3d 100644
+--- a/components/comm-fw/src/ringbuf.c
++++ b/components/comm-fw/src/ringbuf.c
+@@ -30,7 +30,7 @@ int rb_write(rb_t *rb, const void *data, uint32_t len)
+         return 0;
+     uint32_t head = rb->head;
+     uint32_t idx = head & (rb->size - 1);
+-    uint32_t first = rb->size - idx;
++    uint32_t first = rb->size - idx + 1;
+     if (first > len)
+         first = len;
+     memcpy(rb->buf + idx, data, first);

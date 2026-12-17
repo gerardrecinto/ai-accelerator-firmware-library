@@ -1,0 +1,14 @@
+diff --git a/components/driver-if/src/driver.c b/components/driver-if/src/driver.c
+index db01ef2..e6effa9 100644
+--- a/components/driver-if/src/driver.c
++++ b/components/driver-if/src/driver.c
+@@ -78,9 +78,6 @@ static accel_status_t bring_up(accel_dev_t *d)
+     accel_regs_t *r = d->regs;
+     r->ctrl = CTRL_RESET;
+     sim_step(d);
+-    r->ctrl = 0;
+-    if (wait_status(d, ST_IN_RESET, 0, 16) != 0)
+-        return ACCEL_E_INIT;
+     r->ctrl = CTRL_ENABLE | (d->cfg.use_irq ? CTRL_IRQ_EN : 0);
+     if (wait_status(d, ST_READY, ST_READY, 16) != 0) {
+         d->last_err = ST_ERR_CODE(r->status);

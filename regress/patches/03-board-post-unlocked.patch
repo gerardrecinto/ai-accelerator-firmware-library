@@ -1,0 +1,16 @@
+diff --git a/components/host-os-layer/src/host.cpp b/components/host-os-layer/src/host.cpp
+index 6630fe6..52b031c 100644
+--- a/components/host-os-layer/src/host.cpp
++++ b/components/host-os-layer/src/host.cpp
+@@ -76,10 +76,7 @@ void Device::recover()
+ 
+ void CompletionBoard::post(Result r)
+ {
+-    {
+-        std::lock_guard<std::mutex> lock(mu_);
+-        items_.push_back(std::move(r));
+-    }
++    items_.push_back(std::move(r));
+     cv_.notify_all();
+ }
+ 

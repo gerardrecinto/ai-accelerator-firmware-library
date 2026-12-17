@@ -1,0 +1,14 @@
+[
+  {"id": "01-status-err-mask", "component": "control-fw", "bug": "incorrect register mask",
+   "summary": "ST_ERR_MASK narrowed from 0xFF to 0x1F, error code 0x21 (DMA) is stored as 0x01",
+   "expect_lanes": ["api", "unit", "asan", "tsan", "qemu"]},
+  {"id": "02-ring-wrap-overflow", "component": "comm-fw", "bug": "buffer overflow, memory corruption",
+   "summary": "rb_write first-chunk length is one too long: writes a byte past the buffer on wrap and shifts the rest",
+   "expect_lanes": ["unit", "asan", "tsan"]},
+  {"id": "03-board-post-unlocked", "component": "host-os-layer", "bug": "race condition",
+   "summary": "CompletionBoard::post pushes without holding the mutex while drain() and size() lock it",
+   "expect_lanes": ["tsan"]},
+  {"id": "04-enable-before-reset-release", "component": "driver-if", "bug": "invalid initialization sequence",
+   "summary": "bring-up enables the engine in the same step it releases reset, device reports ERR_BAD_INIT",
+   "expect_lanes": ["unit", "asan", "tsan", "qemu"]}
+]

@@ -1,0 +1,13 @@
+diff --git a/components/control-fw/include/accel/regs.h b/components/control-fw/include/accel/regs.h
+index 13b90b0..29eb0b2 100644
+--- a/components/control-fw/include/accel/regs.h
++++ b/components/control-fw/include/accel/regs.h
+@@ -30,7 +30,7 @@ extern "C" {
+ #define ST_ERROR BIT(3)
+ #define ST_IN_RESET BIT(4)
+ #define ST_ERR_SHIFT 8u
+-#define ST_ERR_MASK 0xFFu
++#define ST_ERR_MASK 0x1Fu
+ 
+ #define ST_ERR_CODE(st) FIELD_GET((st), ST_ERR_SHIFT, ST_ERR_MASK)
+ 
