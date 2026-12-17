@@ -1,0 +1,12 @@
+{
+  "name": "host-os-layer",
+  "description": "C++ device manager: RAII device handle, worker thread, completion board",
+  "abi": 1,
+  "api_hash": "06e53c1138531bc7",
+  "requires": {
+    "driver-if": {
+      "abi": 1,
+      "version": ">=1.0.0,<2.0.0"
+    }
+  }
+}

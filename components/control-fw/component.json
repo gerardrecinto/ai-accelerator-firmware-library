@@ -1,0 +1,12 @@
+{
+  "name": "control-fw",
+  "description": "Register map, simulated engine model, control firmware, watchdog",
+  "abi": 1,
+  "api_hash": "30ab4dda1bf1ec39",
+  "requires": {
+    "comm-fw": {
+      "abi": 1,
+      "version": ">=1.0.0,<2.0.0"
+    }
+  }
+}

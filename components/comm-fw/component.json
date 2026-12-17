@@ -1,0 +1,7 @@
+{
+  "name": "comm-fw",
+  "description": "Ring buffers, command queues, serial framing, simulated DMA",
+  "abi": 1,
+  "api_hash": "2f393f35d42b6ae0",
+  "requires": {}
+}

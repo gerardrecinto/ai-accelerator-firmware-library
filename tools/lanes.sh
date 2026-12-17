@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # One entry point for every CI lane. Jenkins calls this, so does a human.
-#   tools/lanes.sh unit|asan|tsan|gcov|llvm|tidy|cppcheck|qemu|all
+#   tools/lanes.sh api|unit|asan|tsan|gcov|llvm|tidy|cppcheck|qemu|all
 set -euo pipefail
 cd "$(dirname "$0")/.."
 OUT=${OUT:-artifacts}
@@ -70,9 +70,11 @@ lane_qemu() {
     grep HWTEST "$OUT/hwtest.log"
 }
 
+lane_api() { python3 tools/sdk.py api-check; }
+
 case "${1:-all}" in
     unit) lane_unit ;; asan) lane_asan ;; tsan) lane_tsan ;; gcov) lane_gcov ;;
-    llvm) lane_llvm ;; tidy) lane_tidy ;; cppcheck) lane_cppcheck ;; qemu) lane_qemu ;;
-    all) for l in unit asan tsan gcov llvm tidy cppcheck qemu; do echo "=== lane: $l"; "lane_$l"; done ;;
+    llvm) lane_llvm ;; api) lane_api ;; tidy) lane_tidy ;; cppcheck) lane_cppcheck ;; qemu) lane_qemu ;;
+    all) for l in api unit asan tsan gcov llvm tidy cppcheck qemu; do echo "=== lane: $l"; "lane_$l"; done ;;
     *) echo "unknown lane: $1" >&2; exit 2 ;;
 esac

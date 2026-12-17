@@ -1,0 +1,16 @@
+{
+  "name": "driver-if",
+  "description": "Device driver interface: bring-up, DMA staging, job submission, recovery",
+  "abi": 1,
+  "api_hash": "33c5c8596989523f",
+  "requires": {
+    "control-fw": {
+      "abi": 1,
+      "version": ">=1.0.0,<2.0.0"
+    },
+    "comm-fw": {
+      "abi": 1,
+      "version": ">=1.0.0,<2.0.0"
+    }
+  }
+}
