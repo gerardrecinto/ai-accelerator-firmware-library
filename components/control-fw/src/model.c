@@ -4,7 +4,10 @@
 void accel_ref_relu(const int8_t *in, uint32_t n, int8_t *out)
 {
     for (uint32_t i = 0; i < n; i++)
-        out[i] = in[i] < 0 ? 0 : in[i];
+        if (in[i] < 0)
+            out[i] = 0;
+        else
+            out[i] = in[i];
 }
 
 int32_t accel_ref_dot(const int8_t *a, const int8_t *b, uint32_t n)
@@ -101,7 +104,7 @@ static void run_workload(accel_model_t *m)
         for (uint32_t i = 0; i < rows; i++) {
             int32_t v = accel_ref_dot((const int8_t *)(mem + r->w_off + (size_t)i * in),
                                       (const int8_t *)(mem + r->in_off), in);
-            memcpy(mem + r->out_off + i * 4, &v, 4);
+            memcpy(mem + r->out_off + (size_t)i * 4, &v, 4);
         }
         r->out_len = rows * 4;
         break;
@@ -149,10 +152,13 @@ void accel_model_tick(accel_model_t *m)
         r->wdt_kick = 0;
         m->wdt_count = r->wdt_load;
     }
-    if (r->wdt_load && m->wdt_count && --m->wdt_count == 0) {
-        m->wdt_count = r->wdt_load;
-        set_error(m, ERR_WDT);
-        return;
+    if (r->wdt_load && m->wdt_count) {
+        m->wdt_count--;
+        if (m->wdt_count == 0) {
+            m->wdt_count = r->wdt_load;
+            set_error(m, ERR_WDT);
+            return;
+        }
     }
 
     uint32_t ctrl = r->ctrl;
@@ -173,7 +179,9 @@ void accel_model_tick(accel_model_t *m)
             set_error(m, ERR_BAD_INIT);
             return;
         }
-        if (m->reset_ticks && --m->reset_ticks == 0)
+        if (m->reset_ticks)
+            m->reset_ticks--;
+        if (m->reset_ticks == 0)
             r->status &= ~ST_IN_RESET;
         return;
     }
@@ -202,7 +210,9 @@ void accel_model_tick(accel_model_t *m)
     if (r->status & ST_BUSY) {
         if (m->hung)
             return;
-        if (m->busy_ticks && --m->busy_ticks == 0)
+        if (m->busy_ticks)
+            m->busy_ticks--;
+        if (m->busy_ticks == 0)
             complete(m);
     }
 }

@@ -1,5 +1,5 @@
 /* Minimal hardware abstraction layer. Two backends:
- *   platform/hosthal        Linux/macOS process (tests, sanitizers, coverage)
+ *   components/driver-if/host      Linux/macOS process (tests, sanitizers, coverage)
  *   platform/qemu-mps2      bare-metal Cortex-M3 on QEMU */
 #ifndef ACCEL_HAL_H
 #define ACCEL_HAL_H

@@ -1,0 +1,78 @@
+#!/usr/bin/env bash
+# One entry point for every CI lane. Jenkins calls this, so does a human.
+#   tools/lanes.sh unit|asan|tsan|gcov|llvm|tidy|cppcheck|qemu|all
+set -euo pipefail
+cd "$(dirname "$0")/.."
+OUT=${OUT:-artifacts}
+mkdir -p "$OUT"
+
+cfg() { # dir, cmake args...
+    local dir=$1; shift
+    cmake -S . -B "$dir" -G Ninja -DCMAKE_BUILD_TYPE=Debug "$@" >/dev/null
+    cmake --build "$dir"
+}
+
+lane_unit()  { cfg build/unit; ctest --test-dir build/unit --output-on-failure; }
+lane_asan()  { cfg build/asan -DACCEL_SANITIZE=address,undefined
+               ASAN_OPTIONS=detect_leaks=1 ctest --test-dir build/asan --output-on-failure; }
+lane_tsan()  { cfg build/tsan -DACCEL_SANITIZE=thread
+               TSAN_OPTIONS=halt_on_error=1 ctest --test-dir build/tsan --output-on-failure; }
+
+lane_gcov() {
+    cfg build/gcov -DACCEL_COVERAGE=gcc
+    ctest --test-dir build/gcov --output-on-failure
+    mkdir -p "$OUT/coverage/gcc"
+    gcovr -r . --filter 'components/.*/src/' --exclude '.*hal_host.c' \
+        --txt "$OUT/coverage/gcc/summary.txt" \
+        --html-details "$OUT/coverage/gcc/index.html" \
+        --json-summary "$OUT/coverage/gcc/summary.json" build/gcov
+    cat "$OUT/coverage/gcc/summary.txt"
+}
+
+lane_llvm() {
+    CC=clang CXX=clang++ cfg build/llvm -DACCEL_COVERAGE=llvm
+    rm -f build/llvm/*.profraw
+    LLVM_PROFILE_FILE="$PWD/build/llvm/%p.profraw" ctest --test-dir build/llvm --output-on-failure
+    llvm-profdata merge -sparse build/llvm/*.profraw -o build/llvm/all.profdata
+    mkdir -p "$OUT/coverage/llvm"
+    local objs=()
+    for b in test_comm test_control test_driver test_host test_integration hwtest_host; do
+        f=$(find build/llvm -name "$b" -type f -perm -u+x | head -1)
+        [ -n "$f" ] && objs+=(-object "$f")
+    done
+    local first=${objs[1]}
+    llvm-cov report "$first" "${objs[@]:2}" -instr-profile=build/llvm/all.profdata \
+        -ignore-filename-regex='(tests|test_|hal_host|/usr/)' | tee "$OUT/coverage/llvm/summary.txt"
+    llvm-cov show "$first" "${objs[@]:2}" -instr-profile=build/llvm/all.profdata \
+        -ignore-filename-regex='(tests|test_|hal_host|/usr/)' -format=html \
+        -output-dir="$OUT/coverage/llvm/html" >/dev/null
+}
+
+SRC_C='components/*/src/*.c'
+lane_tidy() {
+    cmake -S . -B build/tidy -G Ninja -DCMAKE_EXPORT_COMPILE_COMMANDS=ON >/dev/null
+    # shellcheck disable=SC2086
+    clang-tidy -p build/tidy --quiet --warnings-as-errors='*' \
+        -checks='clang-analyzer-*,bugprone-*,-bugprone-easily-swappable-parameters,-bugprone-reserved-identifier,-clang-analyzer-security.insecureAPI.DeprecatedOrUnsafeBufferHandling' \
+        components/comm-fw/src/*.c components/control-fw/src/*.c components/driver-if/src/*.c
+}
+
+lane_cppcheck() {
+    cppcheck --error-exitcode=1 --enable=warning,performance,portability --inline-suppr \
+        --suppress=missingIncludeSystem -I components/comm-fw/include -I components/control-fw/include \
+        -I components/driver-if/include -q \
+        components/comm-fw/src components/control-fw/src components/driver-if/src components/host-os-layer/src
+}
+
+lane_qemu() {
+    make fw
+    python3 tools/qemu_run.py build/qemu/hwtest.elf --capture "$OUT/hwtest.log" --quiet
+    grep HWTEST "$OUT/hwtest.log"
+}
+
+case "${1:-all}" in
+    unit) lane_unit ;; asan) lane_asan ;; tsan) lane_tsan ;; gcov) lane_gcov ;;
+    llvm) lane_llvm ;; tidy) lane_tidy ;; cppcheck) lane_cppcheck ;; qemu) lane_qemu ;;
+    all) for l in unit asan tsan gcov llvm tidy cppcheck qemu; do echo "=== lane: $l"; "lane_$l"; done ;;
+    *) echo "unknown lane: $1" >&2; exit 2 ;;
+esac

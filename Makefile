@@ -10,7 +10,7 @@ BUILD   ?= build/qemu
 OPT     ?= -Os
 
 INC = -Icomponents/comm-fw/include -Icomponents/control-fw/include \
-      -Icomponents/driver-if/include -Iplatform/hal/include -Itests/hw
+      -Icomponents/driver-if/include -Itests/hw
 CPU = -mcpu=cortex-m3 -mthumb
 CFLAGS = $(CPU) -std=c11 -g $(OPT) -Wall -Wextra -Werror $(INC) \
          -ffunction-sections -fdata-sections -DACCEL_TARGET_MMIO=0x21F00000u
@@ -21,6 +21,14 @@ SRC = $(wildcard components/comm-fw/src/*.c) $(wildcard components/control-fw/sr
       $(wildcard components/driver-if/src/*.c) \
       platform/qemu-mps2/startup.c platform/qemu-mps2/hal_qemu.c platform/qemu-mps2/main_qemu.c \
       tests/hw/hwtests.c
+
+# make fw COV=1 BUILD=build/qemu-cov : firmware with function-entry coverage
+ifeq ($(COV),1)
+CFLAGS += -DACCEL_COV
+SRC += platform/qemu-mps2/cov_instr.c
+$(BUILD)/components/%.o: CFLAGS += -finstrument-functions
+endif
+
 OBJ = $(patsubst %.c,$(BUILD)/%.o,$(SRC))
 
 QEMU_ARGS = -M mps2-an385 -cpu cortex-m3 -nographic -semihosting-config enable=on,target=native
