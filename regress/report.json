@@ -1,5 +1,5 @@
 {
-  "baseline": "6a77a653b52b8e1444d14eab0d33d243dcd3e948",
+  "baseline": "336383ce166009894fb26d3ce0fee46e757b6c08",
   "tools": {
     "gcc": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
     "clang": "Ubuntu clang version 18.1.3 (1ubuntu1)",
@@ -66,22 +66,22 @@
       },
       "unit": {
         "status": "fail",
-        "seconds": 4.0,
+        "seconds": 4.6,
         "first_failure": "gtest: [  FAILED  ] Integration.EveryErrorCodeReachesTheCaller (0 ms)"
       },
       "asan": {
         "status": "fail",
-        "seconds": 4.6,
+        "seconds": 6.0,
         "first_failure": "gtest: [  FAILED  ] Integration.EveryErrorCodeReachesTheCaller (0 ms)"
       },
       "tsan": {
         "status": "fail",
-        "seconds": 2.0,
+        "seconds": 2.7,
         "first_failure": "gtest: [  FAILED  ] Integration.EveryErrorCodeReachesTheCaller (1 ms)"
       },
       "qemu": {
         "status": "fail",
-        "seconds": 1.1,
+        "seconds": 0.9,
         "first_failure": "hwtest: [FAIL] device dma error maps to E_DMA"
       }
     },
@@ -98,17 +98,17 @@
       },
       "asan": {
         "status": "fail",
-        "seconds": 5.8,
-        "first_failure": "asan: AddressSanitizer: heap-buffer-overflow on address 0x511000000140 at pc 0xffff97385124 bp 0xfffffcb81590 sp 0xfffffcb80d70"
+        "seconds": 6.6,
+        "first_failure": "asan: AddressSanitizer: heap-buffer-overflow on address 0x511000000140 at pc 0xffffa1005124 bp 0xffffcb4cfef0 sp 0xffffcb4cf6d0"
       },
       "tsan": {
         "status": "fail",
-        "seconds": 1.9,
+        "seconds": 2.9,
         "first_failure": "gtest: [  FAILED  ] test_rb_wraps_with_odd_sizes"
       },
       "qemu": {
         "status": "fail",
-        "seconds": 0.3,
+        "seconds": 0.5,
         "first_failure": "hwtest: [FAIL] 40 jobs of varying size"
       }
     },
@@ -119,23 +119,23 @@
         "first_failure": ""
       },
       "unit": {
-        "status": "pass",
-        "seconds": 3.1,
-        "first_failure": ""
+        "status": "fail",
+        "seconds": 4.6,
+        "first_failure": "[ RUN      ] Device.ErrorsBecomeExceptionsWithStatus"
       },
       "asan": {
-        "status": "pass",
-        "seconds": 4.0,
-        "first_failure": ""
+        "status": "fail",
+        "seconds": 5.9,
+        "first_failure": "asan: AddressSanitizer: heap-use-after-free on address 0x52a000000200 at pc 0xaaaaac552d58 bp 0xffffa03fe1f0 sp 0xffffa03fe1e0"
       },
       "tsan": {
         "status": "fail",
-        "seconds": 2.6,
-        "first_failure": "tsan: ThreadSanitizer: data race (pid=3639)"
+        "seconds": 4.1,
+        "first_failure": "tsan: ThreadSanitizer: data race (pid=3641)"
       },
       "qemu": {
         "status": "pass",
-        "seconds": 0.6,
+        "seconds": 1.9,
         "first_failure": ""
       }
     },
@@ -147,22 +147,22 @@
       },
       "unit": {
         "status": "fail",
-        "seconds": 3.2,
+        "seconds": 4.2,
         "first_failure": "gtest: [  FAILED  ] Integration.EveryErrorCodeReachesTheCaller (0 ms)"
       },
       "asan": {
         "status": "fail",
-        "seconds": 4.9,
+        "seconds": 5.9,
         "first_failure": "ubsan: runtime error: member access within null pointer of type 'struct accel_dev_t'"
       },
       "tsan": {
         "status": "fail",
-        "seconds": 2.4,
-        "first_failure": "tsan: ThreadSanitizer: signal-unsafe call inside of a signal (pid=3647)"
+        "seconds": 4.1,
+        "first_failure": "tsan: ThreadSanitizer: signal-unsafe call inside of a signal (pid=3624)"
       },
       "qemu": {
         "status": "fail",
-        "seconds": 0.4,
+        "seconds": 1.8,
         "first_failure": "hwtest: [FAIL] open: reset, enable, ready, id"
       }
     }
@@ -176,22 +176,22 @@
       },
       "unit": {
         "status": "fail",
-        "seconds": 4.3,
+        "seconds": 3.6,
         "first_failure": "gtest: [  FAILED  ] Integration.EveryErrorCodeReachesTheCaller (0 ms)"
       },
       "asan": {
         "status": "fail",
-        "seconds": 6.3,
-        "first_failure": "asan: AddressSanitizer: heap-buffer-overflow on address 0x511000000140 at pc 0xffffb66a5124 bp 0xffffd5581b10 sp 0xffffd55812f0"
+        "seconds": 5.4,
+        "first_failure": "asan: AddressSanitizer: heap-buffer-overflow on address 0x511000000140 at pc 0xffff80935124 bp 0xffffd83f9040 sp 0xffffd83f8820"
       },
       "tsan": {
         "status": "fail",
-        "seconds": 2.2,
+        "seconds": 2.3,
         "first_failure": "gtest: [  FAILED  ] Integration.EveryErrorCodeReachesTheCaller (1 ms)"
       },
       "qemu": {
         "status": "fail",
-        "seconds": 0.3,
+        "seconds": 0.4,
         "first_failure": "hwtest: [FAIL] 40 jobs of varying size"
       }
     },
@@ -203,22 +203,22 @@
       },
       "unit": {
         "status": "fail",
-        "seconds": 4.3,
+        "seconds": 3.8,
         "first_failure": "gtest: [  FAILED  ] Integration.EveryErrorCodeReachesTheCaller (0 ms)"
       },
       "asan": {
         "status": "fail",
-        "seconds": 5.9,
+        "seconds": 4.5,
         "first_failure": "gtest: [  FAILED  ] Integration.EveryErrorCodeReachesTheCaller (0 ms)"
       },
       "tsan": {
         "status": "fail",
-        "seconds": 2.4,
-        "first_failure": "tsan: ThreadSanitizer: data race (pid=5095)"
+        "seconds": 2.9,
+        "first_failure": "tsan: ThreadSanitizer: data race (pid=5256)"
       },
       "qemu": {
         "status": "fail",
-        "seconds": 0.6,
+        "seconds": 0.7,
         "first_failure": "hwtest: [FAIL] device dma error maps to E_DMA"
       }
     },
@@ -230,45 +230,45 @@
       },
       "unit": {
         "status": "fail",
-        "seconds": 3.7,
+        "seconds": 3.0,
         "first_failure": "gtest: [  FAILED  ] Integration.EveryErrorCodeReachesTheCaller (0 ms)"
       },
       "asan": {
         "status": "fail",
-        "seconds": 4.9,
+        "seconds": 3.6,
         "first_failure": "ubsan: runtime error: member access within null pointer of type 'struct accel_dev_t'"
       },
       "tsan": {
         "status": "fail",
-        "seconds": 2.2,
-        "first_failure": "tsan: ThreadSanitizer: signal-unsafe call inside of a signal (pid=6543)"
+        "seconds": 2.7,
+        "first_failure": "tsan: ThreadSanitizer: signal-unsafe call inside of a signal (pid=6455)"
       },
       "qemu": {
         "status": "fail",
-        "seconds": 0.6,
+        "seconds": 0.8,
         "first_failure": "hwtest: [FAIL] open: reset, enable, ready, id"
       }
     },
     "02-ring-wrap-overflow+03-board-post-unlocked": {
       "api": {
         "status": "pass",
-        "seconds": 0.0,
+        "seconds": 0.1,
         "first_failure": ""
       },
       "unit": {
         "status": "fail",
-        "seconds": 3.4,
+        "seconds": 2.9,
         "first_failure": "gtest: [  FAILED  ] test_rb_wraps_with_odd_sizes"
       },
       "asan": {
         "status": "fail",
-        "seconds": 5.4,
-        "first_failure": "asan: AddressSanitizer: heap-buffer-overflow on address 0x511000000140 at pc 0xffffa0e55124 bp 0xffffcf0bdf90 sp 0xffffcf0bd770"
+        "seconds": 4.5,
+        "first_failure": "asan: AddressSanitizer: heap-buffer-overflow on address 0x511000000140 at pc 0xffffacc05124 bp 0xffffdfa98dc0 sp 0xffffdfa985a0"
       },
       "tsan": {
         "status": "fail",
-        "seconds": 2.5,
-        "first_failure": "tsan: ThreadSanitizer: data race (pid=6548)"
+        "seconds": 2.2,
+        "first_failure": "tsan: ThreadSanitizer: data race (pid=6569)"
       },
       "qemu": {
         "status": "fail",
@@ -284,49 +284,49 @@
       },
       "unit": {
         "status": "fail",
-        "seconds": 2.3,
+        "seconds": 3.6,
         "first_failure": "gtest: [  FAILED  ] Integration.EveryErrorCodeReachesTheCaller (0 ms)"
       },
       "asan": {
         "status": "fail",
-        "seconds": 4.6,
-        "first_failure": "asan: AddressSanitizer: heap-buffer-overflow on address 0x502000000020 at pc 0xffff9cdb5124 bp 0xffffd8607ff0 sp 0xffffd86077d0"
+        "seconds": 3.8,
+        "first_failure": "asan: AddressSanitizer: heap-buffer-overflow on address 0x502000000020 at pc 0xffffb5285124 bp 0xffffd784fbd0 sp 0xffffd784f3b0"
       },
       "tsan": {
         "status": "fail",
-        "seconds": 3.0,
-        "first_failure": "tsan: ThreadSanitizer: signal-unsafe call inside of a signal (pid=7936)"
+        "seconds": 2.3,
+        "first_failure": "tsan: ThreadSanitizer: signal-unsafe call inside of a signal (pid=7983)"
       },
       "qemu": {
         "status": "fail",
-        "seconds": 0.7,
+        "seconds": 0.9,
         "first_failure": "hwtest: [FAIL] open: reset, enable, ready, id"
       }
     },
     "03-board-post-unlocked+04-enable-before-reset-release": {
       "api": {
         "status": "pass",
-        "seconds": 0.0,
+        "seconds": 0.1,
         "first_failure": ""
       },
       "unit": {
         "status": "fail",
-        "seconds": 3.9,
+        "seconds": 3.2,
         "first_failure": "gtest: [  FAILED  ] Integration.EveryErrorCodeReachesTheCaller (0 ms)"
       },
       "asan": {
         "status": "fail",
-        "seconds": 4.7,
-        "first_failure": "asan: AddressSanitizer: new-delete-type-mismatch on 0x504000002090 in thread T5:"
+        "seconds": 4.5,
+        "first_failure": "asan: AddressSanitizer: heap-use-after-free on address 0x52200000f100 at pc 0xaaaabf922cd8 bp 0xffffac7de230 sp 0xffffac7de220"
       },
       "tsan": {
         "status": "fail",
-        "seconds": 3.0,
-        "first_failure": "tsan: ThreadSanitizer: signal-unsafe call inside of a signal (pid=8380)"
+        "seconds": 2.2,
+        "first_failure": "tsan: ThreadSanitizer: signal-unsafe call inside of a signal (pid=7966)"
       },
       "qemu": {
         "status": "fail",
-        "seconds": 0.5,
+        "seconds": 0.6,
         "first_failure": "hwtest: [FAIL] open: reset, enable, ready, id"
       }
     },
@@ -338,22 +338,22 @@
       },
       "unit": {
         "status": "fail",
-        "seconds": 2.4,
+        "seconds": 4.0,
         "first_failure": "gtest: [  FAILED  ] Integration.EveryErrorCodeReachesTheCaller (0 ms)"
       },
       "asan": {
         "status": "fail",
-        "seconds": 4.2,
-        "first_failure": "asan: AddressSanitizer: heap-buffer-overflow on address 0x511000000140 at pc 0xffff86fb5124 bp 0xfffff69eabe0 sp 0xfffff69ea3c0"
+        "seconds": 5.8,
+        "first_failure": "asan: AddressSanitizer: heap-buffer-overflow on address 0x511000000140 at pc 0xffffa54a5124 bp 0xffffe107fbe0 sp 0xffffe107f3c0"
       },
       "tsan": {
         "status": "fail",
-        "seconds": 3.0,
-        "first_failure": "tsan: ThreadSanitizer: data race (pid=9331)"
+        "seconds": 2.9,
+        "first_failure": "tsan: ThreadSanitizer: data race (pid=9565)"
       },
       "qemu": {
         "status": "fail",
-        "seconds": 0.6,
+        "seconds": 0.3,
         "first_failure": "hwtest: [FAIL] 40 jobs of varying size"
       }
     },
@@ -365,22 +365,22 @@
       },
       "unit": {
         "status": "fail",
-        "seconds": 2.8,
+        "seconds": 3.6,
         "first_failure": "gtest: [  FAILED  ] Integration.EveryErrorCodeReachesTheCaller (0 ms)"
       },
       "asan": {
         "status": "fail",
-        "seconds": 3.7,
-        "first_failure": "asan: AddressSanitizer: heap-buffer-overflow on address 0x502000000020 at pc 0xffffbed45124 bp 0xfffffd13f3d0 sp 0xfffffd13ebb0"
+        "seconds": 4.1,
+        "first_failure": "asan: AddressSanitizer: heap-buffer-overflow on address 0x502000000020 at pc 0xffffb1c55124 bp 0xffffe66735f0 sp 0xffffe6672dd0"
       },
       "tsan": {
         "status": "fail",
-        "seconds": 2.2,
-        "first_failure": "tsan: ThreadSanitizer: signal-unsafe call inside of a signal (pid=9810)"
+        "seconds": 2.3,
+        "first_failure": "tsan: ThreadSanitizer: signal-unsafe call inside of a signal (pid=9379)"
       },
       "qemu": {
         "status": "fail",
-        "seconds": 0.5,
+        "seconds": 1.0,
         "first_failure": "hwtest: [FAIL] open: reset, enable, ready, id"
       }
     },
@@ -392,22 +392,22 @@
       },
       "unit": {
         "status": "fail",
-        "seconds": 2.5,
+        "seconds": 3.5,
         "first_failure": "gtest: [  FAILED  ] Integration.EveryErrorCodeReachesTheCaller (0 ms)"
       },
       "asan": {
         "status": "fail",
-        "seconds": 4.0,
-        "first_failure": "asan: AddressSanitizer: heap-use-after-free on address 0x51a0000105e8 at pc 0xaaaae54be59c bp 0xffffa3fde180 sp 0xffffa3fde170"
+        "seconds": 3.7,
+        "first_failure": "ubsan: runtime error: member access within null pointer of type 'struct accel_dev_t'"
       },
       "tsan": {
         "status": "fail",
-        "seconds": 2.5,
-        "first_failure": "tsan: ThreadSanitizer: signal-unsafe call inside of a signal (pid=10792)"
+        "seconds": 2.3,
+        "first_failure": "tsan: ThreadSanitizer: signal-unsafe call inside of a signal (pid=10851)"
       },
       "qemu": {
         "status": "fail",
-        "seconds": 0.5,
+        "seconds": 0.6,
         "first_failure": "hwtest: [FAIL] open: reset, enable, ready, id"
       }
     },
@@ -419,45 +419,45 @@
       },
       "unit": {
         "status": "fail",
-        "seconds": 3.0,
+        "seconds": 3.2,
         "first_failure": "gtest: [  FAILED  ] Integration.EveryErrorCodeReachesTheCaller (0 ms)"
       },
       "asan": {
         "status": "fail",
-        "seconds": 3.6,
-        "first_failure": "asan: AddressSanitizer: heap-buffer-overflow on address 0x502000000020 at pc 0xffff8bb05124 bp 0xffffe43f4bc0 sp 0xffffe43f43a0"
+        "seconds": 3.5,
+        "first_failure": "asan: AddressSanitizer: heap-buffer-overflow on address 0x502000000020 at pc 0xffffb5cf5124 bp 0xffffcf280420 sp 0xffffcf27fc00"
       },
       "tsan": {
         "status": "fail",
-        "seconds": 2.2,
-        "first_failure": "tsan: ThreadSanitizer: signal-unsafe call inside of a signal (pid=11258)"
+        "seconds": 2.1,
+        "first_failure": "tsan: ThreadSanitizer: signal-unsafe call inside of a signal (pid=10935)"
       },
       "qemu": {
         "status": "fail",
-        "seconds": 0.6,
+        "seconds": 0.8,
         "first_failure": "hwtest: [FAIL] open: reset, enable, ready, id"
       }
     },
     "01-status-err-mask+02-ring-wrap-overflow+03-board-post-unlocked+04-enable-before-reset-release": {
       "api": {
         "status": "fail",
-        "seconds": 0.1,
+        "seconds": 0.0,
         "first_failure": "api: API CHANGED in control-fw: recorded 30ab4dda1bf1ec39, headers now hash to 86cf02f9bf13d830"
       },
       "unit": {
         "status": "fail",
-        "seconds": 2.0,
+        "seconds": 1.7,
         "first_failure": "gtest: [  FAILED  ] Integration.EveryErrorCodeReachesTheCaller (0 ms)"
       },
       "asan": {
         "status": "fail",
         "seconds": 2.7,
-        "first_failure": "asan: AddressSanitizer: heap-buffer-overflow on address 0x502000000020 at pc 0xffffabb45124 bp 0xffffdd296100 sp 0xffffdd2958e0"
+        "first_failure": "asan: AddressSanitizer: heap-buffer-overflow on address 0x502000000020 at pc 0xffffacb55124 bp 0xfffff13015c0 sp 0xfffff1300da0"
       },
       "tsan": {
         "status": "fail",
-        "seconds": 1.3,
-        "first_failure": "tsan: ThreadSanitizer: signal-unsafe call inside of a signal (pid=11596)"
+        "seconds": 1.4,
+        "first_failure": "tsan: ThreadSanitizer: signal-unsafe call inside of a signal (pid=11570)"
       },
       "qemu": {
         "status": "fail",
@@ -470,83 +470,59 @@
   "masked": [],
   "history": [
     [
-      "9e555dae33c2dbd6eae17e2c3d2956c27a7b4d0b",
+      "a03eb404cdc31448e5ec03544781ef0c3530d722",
       "docs: housekeeping 1"
     ],
     [
-      "2a3d03bf49c7f7bd63614819260599ca2049a9c4",
+      "0f59192cc35a9e32ebfe228a0e42fd8d0836afc6",
       "apply 01-status-err-mask"
     ],
     [
-      "58dd319d6e2cc1567fb3154e8982008ea20b6473",
+      "b71aa1e4de1f0dd2f4fe5aa611d6c494fb1198d6",
       "docs: housekeeping 2"
     ],
     [
-      "a981acf3052e35f1e2ebb5b3aa152b032d133df7",
+      "e442a60946d7721fe20be15ba4f1bce027fc1ea1",
       "apply 02-ring-wrap-overflow"
     ],
     [
-      "28a19e6d3bc63bc710cd4b02450a05e1f3ec939b",
+      "4d6ae69c98d62038a3804cbc4fd9cd891bbef08c",
       "docs: housekeeping 3"
     ],
     [
-      "de583ad4ebbe617cca83669100f3b6d7c7f0de28",
+      "26415d663c68899cc6ce7fc743e9bed95e8ad9f4",
       "apply 03-board-post-unlocked"
     ],
     [
-      "7b7282e8e13eb44fd7cecdf06ab830415ee96754",
+      "34336ff78466df6abd16db1adc01096be9348c7e",
       "docs: housekeeping 4"
     ],
     [
-      "6a1ee7b9e95f262a71c4370db489cb18d44f52ed",
+      "58a6af7c43c548b1eb7c39871c6e54fc29423cd5",
       "apply 04-enable-before-reset-release"
     ],
     [
-      "4addb19f7ae0d71aef628e547a7056797ac7721d",
+      "2e8ffa6f0092a9a89846e85797c912b3612642e0",
       "docs: housekeeping 5"
     ]
   ],
   "culprits": [
     {
-      "sha": "9e555dae33c2dbd6eae17e2c3d2956c27a7b4d0b",
-      "subject": "docs: housekeeping 1"
+      "sha": "0f59192cc35a9e32ebfe228a0e42fd8d0836afc6",
+      "subject": "apply 01-status-err-mask"
     },
     {
-      "sha": "9e555dae33c2dbd6eae17e2c3d2956c27a7b4d0b",
-      "subject": "docs: housekeeping 1"
+      "sha": "e442a60946d7721fe20be15ba4f1bce027fc1ea1",
+      "subject": "apply 02-ring-wrap-overflow"
     },
     {
-      "sha": "9e555dae33c2dbd6eae17e2c3d2956c27a7b4d0b",
-      "subject": "docs: housekeeping 1"
+      "sha": "26415d663c68899cc6ce7fc743e9bed95e8ad9f4",
+      "subject": "apply 03-board-post-unlocked"
     },
     {
-      "sha": "9e555dae33c2dbd6eae17e2c3d2956c27a7b4d0b",
-      "subject": "docs: housekeeping 1"
-    },
-    {
-      "sha": "9e555dae33c2dbd6eae17e2c3d2956c27a7b4d0b",
-      "subject": "docs: housekeeping 1"
-    },
-    {
-      "sha": "9e555dae33c2dbd6eae17e2c3d2956c27a7b4d0b",
-      "subject": "docs: housekeeping 1"
-    },
-    {
-      "sha": "9e555dae33c2dbd6eae17e2c3d2956c27a7b4d0b",
-      "subject": "docs: housekeeping 1"
-    },
-    {
-      "sha": "9e555dae33c2dbd6eae17e2c3d2956c27a7b4d0b",
-      "subject": "docs: housekeeping 1"
-    },
-    {
-      "sha": "9e555dae33c2dbd6eae17e2c3d2956c27a7b4d0b",
-      "subject": "docs: housekeeping 1"
-    },
-    {
-      "sha": "9e555dae33c2dbd6eae17e2c3d2956c27a7b4d0b",
-      "subject": "docs: housekeeping 1"
+      "sha": "58a6af7c43c548b1eb7c39871c6e54fc29423cd5",
+      "subject": "apply 04-enable-before-reset-release"
     }
   ],
-  "bisect_steps": 30
+  "bisect_steps": 13
 }

@@ -30,15 +30,17 @@ sys.path.insert(0, os.path.join(ROOT, "tools"))
 import run_lanes  # noqa: E402
 
 SINGLE_LANES = ["api", "unit", "asan", "tsan", "qemu"]
+# most specific first: a sanitizer report says more than "a test failed"
 SIGNATURES = [
     (r"(AddressSanitizer: [^\n]+)", "asan"),
     (r"(ThreadSanitizer: [^\n]+)", "tsan"),
-    (r"(UndefinedBehaviorSanitizer|runtime error: [^\n]+)", "ubsan"),
+    (r"(runtime error: [^\n]+)", "ubsan"),
     (r"(API CHANGED in [^\n]+)", "api"),
-    (r"(\[\s+FAILED\s+\][^\n]+)", "gtest"),
-    (r"(\[\s+ERROR\s+\][^\n]+|\[  FAILED  \][^\n]+)", "cmocka"),
     (r"(\[FAIL\] [^\n]+)", "hwtest"),
     (r"(HARDFAULT|UNEXPECTED EXCEPTION)", "fault"),
+    (r"(timeout after [^\n]+)", "timeout"),
+    (r"(\d+ - \w+ \((?:Failed|Subprocess aborted|SEGFAULT|Timeout)[^)]*\))", "ctest"),
+    (r"(\[\s+FAILED\s+\][^\n]+)", "test"),
 ]
 
 
@@ -57,19 +59,27 @@ def apply_patches(repo, ids):
         git("apply", os.path.join(ROOT, "regress", "patches", pid + ".patch"), cwd=repo)
 
 
-def first_failure(log_path):
+def signature(log_path):
+    """(priority, text) of the most specific failure line in a lane log."""
     try:
         text = open(log_path, errors="replace").read()
     except OSError:
-        return ""
-    for rx, kind in SIGNATURES:
+        return (99, "log missing")
+    for prio, (rx, kind) in enumerate(SIGNATURES):
         m = re.search(rx, text)
         if m:
-            return "%s: %s" % (kind, m.group(1).strip()[:140])
-    for line in text.splitlines():
-        if "error" in line.lower() or "FAILED" in line:
-            return line.strip()[:140]
-    return "failed, no recognised signature (see log)"
+            return (prio, "%s: %s" % (kind, m.group(1).strip()[:140]))
+    return (98, "failed, no recognised signature (see log)")
+
+
+def first_failure(log_path):
+    return signature(log_path)[1]
+
+
+def best_signature(lane_results):
+    """The most specific signature across the failing lanes of one run."""
+    sigs = [(r["priority"], r["first_failure"]) for r in lane_results.values() if r["status"] == "fail"]
+    return min(sigs)[1] if sigs else ""
 
 
 def run_set(rev, ids, lanes, jobs, tag, workdir):
@@ -78,8 +88,8 @@ def run_set(rev, ids, lanes, jobs, tag, workdir):
     res = run_lanes.run(lanes, cwd=d, jobs=jobs)
     out = {}
     for lane, r in res.items():
-        out[lane] = {"status": r["status"], "seconds": r["seconds"],
-                     "first_failure": first_failure(r["log"]) if r["status"] == "fail" else ""}
+        prio, text = signature(r["log"]) if r["status"] == "fail" else (99, "")
+        out[lane] = {"status": r["status"], "seconds": r["seconds"], "priority": prio, "first_failure": text}
     return out
 
 
@@ -207,11 +217,11 @@ def write_report(out, rep):
     for p in rep["patches"]:
         s = rep["singles"][p["id"]]
         failing = [l for l, r in s.items() if r["status"] == "fail"]
-        first = next((r["first_failure"] for r in s.values() if r["status"] == "fail"), "")
+        first = best_signature(s)
         L.append("| %s | %s | %s | %s | `%s` |" % (p["id"], p["component"], p["bug"], ", ".join(failing) or "none",
                                                    first.replace("|", "/")))
     L += ["", "## Combinations", "", "%d combinations run. Lane failures not explained by any single member: %s" %
-          (len(rep["combos"]), "none" if not rep["interactions"] else ""), ""]
+          (len(rep["combos"]), "none observed" if not rep["interactions"] else len(rep["interactions"])), ""]
     for i in rep["interactions"]:
         L.append("- %s fails %s: `%s`" % ("+".join(i["patches"]), i["lane"], i["first_failure"]))
     if rep["masked"]:

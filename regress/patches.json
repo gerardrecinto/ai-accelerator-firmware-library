@@ -7,7 +7,7 @@
    "expect_lanes": ["unit", "asan", "tsan", "qemu"]},
   {"id": "03-board-post-unlocked", "component": "host-os-layer", "bug": "race condition",
    "summary": "CompletionBoard::post pushes without holding the mutex while drain() and size() lock it",
-   "expect_lanes": ["unit", "asan", "tsan"]},
+   "expect_lanes": ["tsan"], "flaky_lanes": ["unit", "asan"]},
   {"id": "04-enable-before-reset-release", "component": "driver-if", "bug": "invalid initialization sequence",
    "summary": "bring-up enables the engine in the same step it releases reset, device reports ERR_BAD_INIT",
    "expect_lanes": ["unit", "asan", "tsan", "qemu"]}
