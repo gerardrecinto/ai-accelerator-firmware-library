@@ -57,3 +57,13 @@ size: $(BUILD)/hwtest.elf
 
 clean:
 	rm -rf build
+
+# ---- Docker dev environment (works the same on Linux and Apple Silicon) ----
+IMAGE ?= aiafl:dev
+.PHONY: docker-build docker-shell docker-test
+docker-build:
+	docker build -t $(IMAGE) .
+docker-shell: docker-build
+	docker run --rm -it -v "$(CURDIR)":/work $(IMAGE) bash
+docker-test: docker-build
+	docker run --rm -v "$(CURDIR)":/work $(IMAGE) tools/lanes.sh all

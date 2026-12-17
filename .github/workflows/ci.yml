@@ -1,0 +1,23 @@
+name: ci
+on:
+  push:
+    branches: [main]
+  pull_request:
+jobs:
+  lanes:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build the dev image
+        run: docker build -t aiafl:dev .
+      - name: All lanes (api, modules, unit, asan, tsan, gcov, llvm, tidy, cppcheck, qemu)
+        run: docker run --rm -v "$PWD":/work aiafl:dev tools/lanes.sh all
+      - name: Python tests, aggregator, dashboard
+        run: |
+          docker run --rm -v "$PWD":/work aiafl:dev bash -c '
+            python3 -m pytest -q tests/tools aggregator/tests &&
+            python3 aggregator/check_exercises.py --solutions &&
+            python3 tools/license_check.py &&
+            (cd dashboard && python3 manage.py test)'
+      - name: Regression isolation finds all four patches
+        run: docker run --rm -v "$PWD":/work aiafl:dev python3 regress/isolate.py --baseline HEAD --jobs 2 --out /tmp/report
