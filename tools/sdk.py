@@ -51,9 +51,11 @@ def normalize(src):
 
 def api_hash_of(files):
     h = hashlib.sha256()
-    for name in sorted(n for n in files if n.startswith("include" + os.sep) or n.startswith("include/")):
+    # names use "/" in the hash so a Windows checkout (backslashes) gives the same value as Linux
+    posix = {n.replace(os.sep, "/"): n for n in files}
+    for name in sorted(n for n in posix if n.startswith("include/")):
         h.update(name.encode())
-        h.update(normalize(files[name].decode()).encode())
+        h.update(normalize(files[posix[name]].decode()).encode())
     return h.hexdigest()[:16]
 
 
