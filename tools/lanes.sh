@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: Apache-2.0
 # One entry point for every CI lane. Jenkins calls this, so does a human.
-#   tools/lanes.sh api|unit|asan|tsan|gcov|llvm|tidy|cppcheck|qemu|all
+#   tools/lanes.sh api|unit|asan|tsan|gcov|llvm|tidy|cppcheck|qemu|perf|all
 set -euo pipefail
 cd "$(dirname "$0")/.."
 OUT=${OUT:-artifacts}
@@ -73,12 +73,20 @@ lane_qemu() {
     python3 tools/qemu_run.py build/qemu/hwtest.elf --timeout 20 --capture "$OUT/hwtest.log" | grep -v "^\[fw\]"
 }
 
+lane_perf() {
+    cfg build/perf -DCMAKE_BUILD_TYPE=Release
+    mkdir -p "$OUT/perf"
+    python3 tools/perf.py run build/perf/bench_kernels "$OUT/perf/kernels.json"
+    if [ -f ci/perf-baseline.json ]; then python3 tools/perf.py diff ci/perf-baseline.json "$OUT/perf/kernels.json" --max-pct "${PERF_MAX_PCT:-60}"; fi
+    cat "$OUT/perf/kernels.json"
+}
+
 lane_modules() { tools/check_modules.sh; }
 lane_api() { python3 tools/sdk.py api-check; }
 
 case "${1:-all}" in
     unit) lane_unit ;; asan) lane_asan ;; tsan) lane_tsan ;; gcov) lane_gcov ;;
-    llvm) lane_llvm ;; api) lane_api ;; modules) lane_modules ;; tidy) lane_tidy ;; cppcheck) lane_cppcheck ;; qemu) lane_qemu ;;
-    all) for l in api modules unit asan tsan gcov llvm tidy cppcheck qemu; do echo "=== lane: $l"; "lane_$l"; done ;;
+    llvm) lane_llvm ;; api) lane_api ;; modules) lane_modules ;; tidy) lane_tidy ;; cppcheck) lane_cppcheck ;; qemu) lane_qemu ;; perf) lane_perf ;;
+    all) for l in api modules unit asan tsan gcov llvm tidy cppcheck qemu perf; do echo "=== lane: $l"; "lane_$l"; done ;;
     *) echo "unknown lane: $1" >&2; exit 2 ;;
 esac
