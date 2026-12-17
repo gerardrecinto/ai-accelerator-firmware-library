@@ -1,0 +1,22 @@
+// Template: save as `Jenkinsfile` in each split component repo (comm-fw, control-fw, driver-if,
+// host-os-layer). The repo checks out its pinned dependencies next to itself and builds alone.
+pipeline {
+  agent { docker { image 'aiafl:dev'; args '-u root' } }
+  triggers { githubPush() }
+  options { timestamps(); timeout(time: 20, unit: 'MINUTES') }
+  environment { COMPONENT = "${env.JOB_NAME.split('/')[0]}" }
+  stages {
+    stage('Fetch dependencies at pinned SHAs') {
+      steps { sh 'git clone --depth 50 ${SDK_REPO_URL} ../sdk && python3 ../sdk/tools/fetch_deps.py ${COMPONENT} --manifest ../sdk/sdk-manifest.json --into ..' }
+    }
+    stage('Build and test alone') {
+      steps { sh 'cmake -S . -B build -G Ninja -DACCEL_BUILD_TESTS=ON -DACCEL_DEPS_DIR=$PWD/.. && cmake --build build && ctest --test-dir build --output-on-failure' }
+    }
+    stage('Sanitizers') {
+      parallel {
+        stage('asan+ubsan') { steps { sh 'cmake -S . -B build-asan -G Ninja -DACCEL_BUILD_TESTS=ON -DACCEL_DEPS_DIR=$PWD/.. -DCMAKE_C_FLAGS="-fsanitize=address,undefined" -DCMAKE_CXX_FLAGS="-fsanitize=address,undefined" -DCMAKE_EXE_LINKER_FLAGS="-fsanitize=address,undefined" && cmake --build build-asan && ctest --test-dir build-asan --output-on-failure' } }
+        stage('tsan')        { steps { sh 'cmake -S . -B build-tsan -G Ninja -DACCEL_BUILD_TESTS=ON -DACCEL_DEPS_DIR=$PWD/.. -DCMAKE_C_FLAGS="-fsanitize=thread" -DCMAKE_CXX_FLAGS="-fsanitize=thread" -DCMAKE_EXE_LINKER_FLAGS="-fsanitize=thread" && cmake --build build-tsan && ctest --test-dir build-tsan --output-on-failure' } }
+      }
+    }
+  }
+}

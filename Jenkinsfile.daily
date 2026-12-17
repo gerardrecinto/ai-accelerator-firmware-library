@@ -1,0 +1,67 @@
+// Daily integrated SDK. Cron trigger. Takes the head of each component's main branch,
+// pins the SHAs in a manifest, builds, tests, and promotes only if everything is green.
+// The last known-good SDK is never touched by a failed run.
+pipeline {
+  agent { docker { image 'aiafl:dev'; args '-u root' } }
+  triggers { cron('H 2 * * *') }
+  options { timestamps(); timeout(time: 90, unit: 'MINUTES') }
+  parameters {
+    string(name: 'REPOS_DIR', defaultValue: '', description: 'multi-repo mode: directory with one checkout per component, empty = monorepo')
+  }
+  environment {
+    OUT = "${WORKSPACE}/artifacts"
+    ARTIFACT_REPO = "${WORKSPACE}/artifact-repo"   // point this at the Artifactory mount or sync dir
+  }
+  stages {
+    stage('Pin component SHAs') {
+      steps {
+        sh '''
+          mkdir -p artifacts
+          if [ -n "$REPOS_DIR" ]; then
+            python3 tools/sdk.py manifest --repos "$REPOS_DIR" --out artifacts/sdk-manifest.json
+          else
+            python3 tools/sdk.py manifest --out artifacts/sdk-manifest.json
+          fi
+        '''
+      }
+    }
+    stage('Compatibility gate') {
+      // stops here if a component needs an ABI or version the pinned set does not provide
+      steps { sh 'python3 tools/sdk.py verify artifacts/sdk-manifest.json' }
+    }
+    stage('Build and test') {
+      steps {
+        sh 'python3 tools/run_lanes.py --lanes api,unit,asan,tsan,gcov,llvm,tidy,cppcheck,qemu --jobs 4 --out artifacts/results.json'
+      }
+    }
+    stage('Hardware tests on the lab') {
+      // one simulated device per worker. Collects JSON from all of them with a deadline.
+      steps { sh 'cd aggregator && python3 -m aggregator --workers 4 --binary ../build/unit/hwtest_host --out ../artifacts/lab-report.json' }
+    }
+    stage('Package') {
+      steps {
+        sh '''
+          make -s fw BUILD=build/qemu
+          python3 tools/promote.py package --manifest artifacts/sdk-manifest.json --out artifacts \
+              --build build/unit --elf build/qemu/hwtest.elf
+        '''
+      }
+    }
+    stage('Promote') {
+      steps {
+        sh '''
+          python3 tools/promote.py promote --manifest artifacts/sdk-manifest.json \
+              --results artifacts/results.json --package artifacts/accel-sdk-*.tar.gz --repo "$ARTIFACT_REPO"
+        '''
+      }
+    }
+    stage('Tag') {
+      when { expression { fileExists("${env.ARTIFACT_REPO}/last-known-good.json") } }
+      steps { sh 'python3 tools/release.py tag --manifest artifacts/sdk-manifest.json --dry-run' }
+    }
+  }
+  post {
+    always { archiveArtifacts artifacts: 'artifacts/**', allowEmptyArchive: true }
+    failure { echo 'SDK not promoted. Last known-good stays: see artifact-repo/last-known-good.json' }
+  }
+}
