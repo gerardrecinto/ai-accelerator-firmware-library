@@ -1,0 +1,6 @@
+*p=42 *heap=7 sizeof(packet_t)=12
+offsets: op=0 addr=4 len=8
+1.0f as bits: 0x3f800000
+table[CMD_RUN](41)=42
+counter()=3
+reg=11

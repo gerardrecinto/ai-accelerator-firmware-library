@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 // Module 01 demo: pointers, structs, unions, enums, function pointers, stack vs heap, static/const/volatile.
+#include <stddef.h>
 #include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>

@@ -1,0 +1,17 @@
+Function coverage from serial export (firmware without a filesystem)
+--------------------------------------------------------------------
+file                                covered    total
+comm-fw/src/dma.c                         7        7
+comm-fw/src/frame.c                       1        2
+comm-fw/src/queues.c                      5        5
+comm-fw/src/ringbuf.c                     5        5
+control-fw/src/ctrlfw.c                   7        7
+control-fw/src/model.c                   11       11
+driver-if/src/driver.c                   18       18
+--------------------------------------------------------------------
+TOTAL 54/55 functions = 98.2%
+never entered: frame_encode
+hash table: 54 of 256 slots used, 0 lost
+   text	   data	    bss	    dec	    hex	filename
+   6668	     80	     40	   6788	   1a84	build/qemu/hwtest.elf
+   9016	     80	   2092	  11188	   2bb4	build/qemu-cov/hwtest.elf

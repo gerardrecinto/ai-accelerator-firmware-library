@@ -1,0 +1,2 @@
+workers ok: 5, failed: 1, results: 65, {'fail': 1, 'pass': 64}
+  lab-02: timed out after 1.0s

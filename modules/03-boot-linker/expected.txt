@@ -1,0 +1,4 @@
+g_magic = 0x00c0ffee  data ok
+bss ok
+rodata stays in flash
+MODULE 03 (solution): PASS

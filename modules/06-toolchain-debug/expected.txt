@@ -1,0 +1,89 @@
+
+[1m== 1 preprocess: gcc -E   (includes pasted in, SCALE replaced)[0m
+int scale_add(int a, int b);
+int g_calls = 5;
+int g_zero;
+int scale_add(int a, int b) { g_calls++; return (a + b) * 3; }
+
+[1m== 2 compile: gcc -S -O0   (C to assembly)[0m
+g_calls:
+g_zero:
+scale_add:
+	sub	sp, sp, #16
+	str	w0, [sp, 12]
+	str	w1, [sp, 8]
+	adrp	x0, g_calls
+	add	x0, x0, :lo12:g_calls
+	ldr	w0, [x0]
+	add	w1, w0, 1
+	adrp	x0, g_calls
+	add	x0, x0, :lo12:g_calls
+	str	w1, [x0]
+	ldr	w1, [sp, 12]
+
+[1m== 2b same function at -O2[0m
+-O0 instruction lines: 18
+-O2 instruction lines: 7
+
+[1m== 3 assemble: gcc -c   (object file, machine code, symbols not yet placed)[0m
+add.o: ELF 64-bit LSB relocatable
+
+[1m==    nm add.o   (U = needed from elsewhere, T = code, D = data, B = bss)[0m
+0000000000000000 D g_calls
+0000000000000000 B g_zero
+0000000000000000 T scale_add
+
+[1m==    size add.o[0m
+   text	   data	    bss	    dec	    hex	filename
+    120	      4	      4	    128	     80	add.o
+
+[1m== 4 link: gcc add.o main.o[0m
+                 U printf
+                 U scale_add
+9
+
+[1m==    readelf -S   (sections the linker laid out)[0m
+.text PROGBITS
+.rodata PROGBITS
+.data PROGBITS
+.bss NOBITS
+
+[1m==    objdump -d scale_add (the machine code)[0m
+ 778:	91004000 	add	x0, x0, #0x10
+ 77c:	b9000001 	str	w1, [x0]
+ 780:	b9400fe1 	ldr	w1, [sp, #12]
+ 784:	b9400be0 	ldr	w0, [sp, #8]
+ 788:	0b000021 	add	w1, w1, w0
+ 78c:	2a0103e0 	mov	w0, w1
+ 790:	531f7800 	lsl	w0, w0, #1
+ 794:	0b010000 	add	w0, w0, w1
+ 798:	910043ff 	add	sp, sp, #0x10
+ 79c:	d65f03c0 	ret
+
+Disassembly of section .fini:
+
+[1m== 5 static library vs shared library[0m
+static lib: 70352 bytes (code copied into the executable)
+shared lib:
+	libadd.so => /tmp/tmp.ksUiWdXU4Q/./libadd.so (0x0000ffffbf300000)
+
+[1m== 6 optimization levels change size[0m
+-O0 text bytes: 120
+-O1 text bytes: 68
+-O2 text bytes: 68
+-Os text bytes: 68
+
+[1m== 7 cross-compile for ARM Cortex-M3 (only if the ARM toolchain is installed)[0m
+ELF 32-bit LSB relocatable
+00000000 <scale_add>:
+   0:	4a03      	ldr	r2, [pc, #12]	@ (10 <scale_add+0x10>)
+   2:	4408      	add	r0, r1
+   4:	6813      	ldr	r3, [r2, #0]
+   6:	eb00 0040 	add.w	r0, r0, r0, lsl #1
+   a:	3301      	adds	r3, #1
+   c:	6013      	str	r3, [r2, #0]
+   e:	4770      	bx	lr
+  10:	00000000 	.word	0x00000000
+
+[1m== 8 clang gives the same flow[0m
+     68	      4	      4	     76	     4c	add_clang.o

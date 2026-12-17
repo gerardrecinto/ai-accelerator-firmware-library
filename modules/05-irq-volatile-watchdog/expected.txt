@@ -1,0 +1,2 @@
+all checks passed
+MODULE 05 (solution): PASS

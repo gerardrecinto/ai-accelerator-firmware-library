@@ -1,0 +1,3 @@
+all checks passed
+line coverage of frame.c: 100.00%
+MODULE 08 (solution): PASS

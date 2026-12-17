@@ -1,0 +1,4 @@
+STATUS=0x00000001  ready=1 busy=0 done=0 error=0 in_reset=0 err_code=0x00
+STATUS=0x00000002  ready=0 busy=1 done=0 error=0 in_reset=0 err_code=0x00
+STATUS=0x00002108  ready=0 busy=0 done=0 error=1 in_reset=0 err_code=0x21
+CTRL=0x9

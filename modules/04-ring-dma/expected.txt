@@ -1,0 +1,5 @@
+write 5: 1, used=5 free=3
+write 5 again (no room): 0
+read 5, then write 5 (wraps): 1, head=10 tail=5 index=2
+dma 40 bytes at 16 per tick: 3 ticks, state=2 (DMA_DONE=2)
+dma that does not fit: state=3 (DMA_ERR_RANGE=3)

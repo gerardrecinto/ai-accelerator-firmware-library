@@ -1,0 +1,4 @@
+ai-accelerator-firmware-library: QEMU mps2-an385 (Cortex-M3), simulated device
+[PASS] open: reset, enable, ready, id
+[PASS] relu 64 bytes (polling)
+[PASS] dot product

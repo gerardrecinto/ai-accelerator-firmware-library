@@ -71,11 +71,12 @@ lane_qemu() {
     python3 tools/qemu_run.py build/qemu/hwtest.elf --timeout 20 --capture "$OUT/hwtest.log" | grep -v "^\[fw\]"
 }
 
+lane_modules() { tools/check_modules.sh; }
 lane_api() { python3 tools/sdk.py api-check; }
 
 case "${1:-all}" in
     unit) lane_unit ;; asan) lane_asan ;; tsan) lane_tsan ;; gcov) lane_gcov ;;
-    llvm) lane_llvm ;; api) lane_api ;; tidy) lane_tidy ;; cppcheck) lane_cppcheck ;; qemu) lane_qemu ;;
-    all) for l in api unit asan tsan gcov llvm tidy cppcheck qemu; do echo "=== lane: $l"; "lane_$l"; done ;;
+    llvm) lane_llvm ;; api) lane_api ;; modules) lane_modules ;; tidy) lane_tidy ;; cppcheck) lane_cppcheck ;; qemu) lane_qemu ;;
+    all) for l in api modules unit asan tsan gcov llvm tidy cppcheck qemu; do echo "=== lane: $l"; "lane_$l"; done ;;
     *) echo "unknown lane: $1" >&2; exit 2 ;;
 esac
