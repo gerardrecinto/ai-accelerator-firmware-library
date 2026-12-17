@@ -1,0 +1,27 @@
+ai-accelerator-firmware-library: QEMU mps2-an385 (Cortex-M3), simulated device
+[PASS] open: reset, enable, ready, id
+[PASS] relu 64 bytes (polling)
+[PASS] dot product
+[PASS] matvec 8x16
+[PASS] matvec 16x32
+[PASS] 40 jobs of varying size
+[PASS] invalid op rejected
+[PASS] device recovers after bad command
+[PASS] hang gives timeout
+[PASS] firmware counted the timeout
+[PASS] device works after hang recovery
+[PASS] device dma error maps to E_DMA
+[PASS] err code is ERR_DMA
+[PASS] device works after dma error
+[PASS] bad result is caught by the golden check
+[PASS] next job is clean again
+[PASS] watchdog fires when firmware stalls
+[PASS] recover after watchdog
+[PASS] watchdog recovery counted
+[PASS] device works after watchdog
+[PASS] host dma bus error reported
+[PASS] device works after host dma error
+[PASS] open in irq mode
+[PASS] relu via irq completion
+[PASS] matvec via irq completion
+HWTEST: 25/25 passed

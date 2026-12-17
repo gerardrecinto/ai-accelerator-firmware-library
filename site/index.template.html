@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ai-accelerator-firmware-library: firmware, CI/CD and regressions you can break and fix</title>
+<meta name="description" content="A simulated AI accelerator SDK. Real C firmware on QEMU, a C++ host layer, four versioned components, CI pipelines, and 11 hands-on modules with a broken exercise in each.">
+<meta name="color-scheme" content="light dark"><meta name="theme-color" content="#060a12">
+<meta property="og:title" content="ai-accelerator-firmware-library"><meta property="og:description" content="Build, break, debug and ship a simulated AI accelerator SDK.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%238b5cf6'/%3E%3Crect x='9' y='9' width='14' height='14' rx='3' fill='none' stroke='white' stroke-width='2.5'/%3E%3C/svg%3E">
+<style>{{CSS}}</style></head><body>
+<a class="skip" href="#main">Skip to content</a><div class="progress" aria-hidden="true"></div><div class="bgfx" aria-hidden="true"></div>
+<nav class="top"><div class="wrap"><a class="logo" href="#"><i></i>ai-accelerator-firmware-library</a><span class="sp"></span>
+<a class="l h" href="#break">Break it</a><a class="l h" href="#arch">Architecture</a><a class="l h" href="#modules">Modules</a>
+<a class="l" href="{{REPO}}">GitHub</a><button class="ib" id="theme" aria-label="Toggle light and dark">&#9680;</button></div></nav>
+<main id="main">
+<header class="wrap hero"><div class="hg"><div>
+<span class="eyebrow"><b></b>Real firmware on QEMU. Simulated hardware, said plainly.</span>
+<h1>Firmware, CI/CD and regressions you can <em>break and fix.</em></h1>
+<p class="lead">A simulated AI accelerator SDK: C firmware on a Cortex-M3, a C++ host layer, four versioned components, pipelines, and 11 modules where something is broken on purpose.</p>
+<div class="row"><div class="pill"><span>docker build -t aiafl:dev . &amp;&amp; docker run --rm -v "$PWD":/work aiafl:dev tools/lanes.sh qemu</span><button type="button" data-copy="docker build -t aiafl:dev . && docker run --rm -v &quot;$PWD&quot;:/work aiafl:dev tools/lanes.sh qemu">Copy</button></div>
+<a class="btn p" href="{{REPO}}#try-it-two-commands">Run it</a><a class="btn" href="{{REPO}}">Source</a></div></div>
+<div><div class="term rv" id="term"><div class="bar"><i></i><i></i><i></i><div class="tabs"><button type="button" aria-selected="true">qemu-system-arm mps2-an385</button></div></div><pre id="tp" aria-live="polite"></pre></div>
+<p class="sub" style="margin:12px 2px 0;font-size:14px">The real output of the firmware tests, booted on QEMU.</p></div></div></header>
+
+<section id="break"><div class="wrap">
+<h2 class="rv">Break it four ways. Watch which lane catches it.</h2>
+<p class="sub rv">Four patches, one per component. Pick one and see which CI lanes fail and the most specific message. This is the recorded result of <code class="mono">regress/isolate.py</code>, not a mock-up.</p>
+<div class="card rv"><div class="chips" style="padding:14px 16px 0" id="pk" role="group" aria-label="Patch"></div>
+<div class="pd" id="pd" style="padding-top:10px"></div><div class="lanes" id="ln"></div><div class="sig" id="sg"></div></div>
+<h2 class="rv" style="margin-top:46px;font-size:1.4rem">Then let git bisect find all four</h2>
+<p class="sub rv">The patches are mixed into a history with unrelated commits. The tool bisects, reverse-applies the culprit, and bisects again.</p>
+<div class="card rv"><div class="row" style="padding:14px 16px 0"><button class="btn p" id="bs" type="button">Run the bisect</button><span class="sub" id="bt" style="margin:0"></span></div><ul class="hist" id="hs"></ul></div>
+</div></section>
+
+<section id="arch"><div class="wrap">
+<h2 class="rv">Four components, versioned alone</h2>
+<p class="sub rv">Each has its own version, ABI number and a hash of its public headers. A patch that changes a header without re-recording the hash fails before anything builds.</p>
+<div class="card arch rv"><svg class="ar" viewBox="0 0 780 250" role="img" aria-label="host-os-layer calls driver-if, which talks through comm-fw to control-fw and the engine model">
+<g class="host"><rect x="6" y="20" width="190" height="62" rx="12"/><text x="22" y="48">host-os-layer</text><text class="t2" x="22" y="68">C++17, RAII, threads</text></g>
+<g><rect x="6" y="150" width="190" height="62" rx="12" style="stroke:var(--b)"/><text x="22" y="178">driver-if</text><text class="t2" x="22" y="198">bring-up, DMA, recovery</text></g>
+<g class="link"><rect x="320" y="85" width="160" height="62" rx="12"/><text x="336" y="113">comm-fw</text><text class="t2" x="336" y="133">rings, frames, DMA</text></g>
+<g class="dev"><rect x="574" y="20" width="200" height="62" rx="12"/><text x="590" y="48">control-fw</text><text class="t2" x="590" y="68">boot, watchdog, faults</text></g>
+<g class="dev"><rect x="574" y="150" width="200" height="62" rx="12"/><text x="590" y="178">engine model</text><text class="t2" x="590" y="198">registers, workloads</text></g>
+<path class="w" d="M101 82 V150"/><path class="w" d="M196 181 C260 181 260 116 320 116"/><path class="w" d="M480 116 C530 116 530 51 574 51"/><path class="w" d="M674 82 V150"/>
+<text class="t2" x="112" y="122">C ABI</text><text class="t2" x="330" y="172">command ring</text><text class="t2" x="440" y="74">completion ring</text><text class="t2" x="686" y="122">IRQ line</text></svg></div>
+</div></section>
+
+<section id="modules"><div class="wrap">
+<h2 class="rv">Eleven modules, easy to hard</h2>
+<p class="sub rv">Each one: a colored diagram, a runnable demo with real output, a deliberately broken exercise with a checker, and interview questions with short answers.</p>
+<div class="mods">{{MODULES}}</div></div></section>
+
+<section><div class="wrap"><h2 class="rv">What is real and what is not</h2>
+<p class="sub rv" style="max-width:48rem">The accelerator is a C model with an invented register map. It is not any vendor's chip. QEMU runs a real Cortex-M3 with real startup code, vector table, UART and interrupt controller, but QEMU is not cycle accurate, so this repo reports no timing for the target. Target coverage is function-level. The Jenkinsfiles have not run on a live Jenkins; every command they call has. Verified in an Ubuntu 24.04 arm64 container. <a href="{{REPO}}/blob/main/docs/LIMITATIONS.md">Full list</a>.</p></div></section>
+</main>
+<footer><div class="wrap">Apache-2.0. Page generated from the repo by <span class="mono">tools/build_site.py</span>. <a href="{{REPO}}">Source</a></div></footer>
+<script>{{COMMON}}</script>
+<script>
+(function(){var P={{PATCHES}},LOG={{LOG}},d=document,rm=matchMedia("(prefers-reduced-motion:reduce)").matches;
+function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+var tp=d.getElementById("tp"),started=false,timer;
+function term(){var out='<span class="ps">$</span> make qemu-run\n',n=0;if(rm){tp.innerHTML=out+LOG.map(f).join("");return}
+function f(l){return(/^\[PASS\]/.test(l)?'<span class="good">'+esc(l)+"</span>":/^\[FAIL\]/.test(l)?'<span class="bad">'+esc(l)+"</span>":/HWTEST/.test(l)?"<b>"+esc(l)+"</b>":esc(l))+"\n"}
+(function step(){tp.innerHTML=out+LOG.slice(0,n).map(f).join("")+(n<LOG.length?'<span class="caret"></span>':"");tp.scrollTop=tp.scrollHeight;if(n<LOG.length){n++;timer=setTimeout(step,70)}})()}
+function f(l){return(/^\[PASS\]/.test(l)?'<span class="good">'+esc(l)+"</span>":/HWTEST/.test(l)?"<b>"+esc(l)+"</b>":esc(l))+"\n"}
+new IntersectionObserver(function(es,o){es.forEach(function(e){if(e.isIntersecting&&!started){started=true;term();o.disconnect()}})},{threshold:.2}).observe(d.getElementById("term"));
+var pk=d.getElementById("pk"),ln=d.getElementById("ln"),sg=d.getElementById("sg"),pd=d.getElementById("pd");
+var items=[{id:"base",component:"",bug:"",summary:"",lanes:{},sig:"",label:"baseline"}].concat(P.patches.map(function(p){p.label=p.id.slice(0,2)+" "+p.bug.split(",")[0];return p}));
+function pick(i){var p=items[i];[].forEach.call(pk.children,function(c,k){c.setAttribute("aria-pressed",k===i)});
+ln.innerHTML=P.lanes.map(function(l){var bad=p.lanes[l]==="fail";return'<span class="lane'+(bad?" fail":"")+'">'+l+" "+(bad?"fail":"pass")+"</span>"}).join("");
+if(i===0){pd.innerHTML="Baseline: every lane is green.";sg.textContent="all lanes pass";return}
+pd.innerHTML="<b>"+p.component+"</b>, "+p.bug+". "+p.summary+(p.flaky.length?" It fails "+p.flaky.join(" and ")+" only some runs, and "+(p.lanes.tsan==="fail"?"tsan every run.":"")+"":"");
+sg.textContent=p.sig||"no failure recorded"}
+items.forEach(function(p,i){var b=d.createElement("button");b.type="button";b.className="chip";b.textContent=p.label;b.addEventListener("click",function(){pick(i)});pk.appendChild(b)});pick(0);
+var hs=d.getElementById("hs"),bs=d.getElementById("bs"),bt=d.getElementById("bt");
+hs.innerHTML=P.hist.map(function(h){return'<li data-c="'+(h.cul?1:0)+'"><i>'+h.sha+"</i>"+esc(h.msg)+"</li>"}).join("");
+bs.addEventListener("click",function(){var li=[].slice.call(hs.children);li.forEach(function(x){x.classList.remove("cul","cur")});bt.textContent="";var i=0;
+(function s(){if(i>0)li[i-1].classList.remove("cur");if(i<li.length){li[i].classList.add("cur");if(li[i].dataset.c==="1"){li[i].classList.remove("cur");li[i].classList.add("cul")}i++;setTimeout(s,rm?0:260)}else bt.textContent="Found "+P.culprits+" culprits in "+P.steps+" bisect steps (recorded run, "+P.combos+" combinations also tested, no interactions seen). The animation scans in order; git bisect itself does binary search."}())});
+})();
+</script></body></html>
