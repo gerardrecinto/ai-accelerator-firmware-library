@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 #include "accel/queues.h"
 
 int accel_cmdq_init(accel_queue_t *q, uint8_t *storage, uint32_t size)

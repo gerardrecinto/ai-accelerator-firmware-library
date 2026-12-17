@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# SPDX-License-Identifier: Apache-2.0
 # Turn the monorepo into independent Git repositories, keeping history.
 #   tools/split_repos.sh OUTDIR
 # Result: OUTDIR/{comm-fw,control-fw,driver-if,host-os-layer,sdk}

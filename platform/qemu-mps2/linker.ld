@@ -1,3 +1,4 @@
+/* SPDX-License-Identifier: Apache-2.0 */
 /* Memory layout for QEMU mps2-an385 (Cortex-M3).
  * FLASH: code at 0x00000000, RAM: 0x20000000, PSRAM: 0x21000000.
  * The simulated accelerator register block is placed at a fixed address in

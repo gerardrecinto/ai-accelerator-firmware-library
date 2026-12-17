@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 #include "accel/frame.h"
 
 uint16_t crc16_ccitt(const uint8_t *data, uint32_t len, uint16_t crc)

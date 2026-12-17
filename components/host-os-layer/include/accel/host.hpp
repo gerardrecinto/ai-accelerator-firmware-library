@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 // Host-side device management in C++17.
 // Wraps the C driver (extern "C") with RAII, move-only handles and a
 // worker thread that owns the device.

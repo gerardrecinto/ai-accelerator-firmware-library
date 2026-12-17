@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 /* Function-entry coverage for bare-metal firmware with no filesystem.
  *
  * Compile the code under test with -finstrument-functions. GCC then calls

@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: Apache-2.0
 """EXERCISE 4: identity versus equality.
 Two reports of the same test must collapse to one, and passes must be counted
 even when the status string was built at run time. Look at `in` and `is`."""

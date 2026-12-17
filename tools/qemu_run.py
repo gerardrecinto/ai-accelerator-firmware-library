@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: Apache-2.0
 """Run a firmware ELF on QEMU, capture the serial output, check the result.
 
 Exit code: 0 pass, 1 test failure, 2 timeout or QEMU error.

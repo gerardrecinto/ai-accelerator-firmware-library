@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 /* Register map of the SIMULATED accelerator ("ACCEL-SIM").
  * Invented for this lab. It does not describe any commercial device. */
 #ifndef ACCEL_REGS_H

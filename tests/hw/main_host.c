@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 #include "hwtests.h"
 #include "accel_hal.h"
 int main(void)

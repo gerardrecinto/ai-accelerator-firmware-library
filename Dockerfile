@@ -11,3 +11,4 @@ RUN git config --system --add safe.directory '*' \
     && git config --system user.name "lab" && git config --system user.email "lab@example.com"
 WORKDIR /work
 RUN apt-get update && apt-get install -y --no-install-recommends libclang-rt-18-dev && rm -rf /var/lib/apt/lists/*
+RUN apt-get update && apt-get install -y --no-install-recommends python3-django && rm -rf /var/lib/apt/lists/*

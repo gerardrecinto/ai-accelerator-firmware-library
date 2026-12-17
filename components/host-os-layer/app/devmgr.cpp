@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 // devmgr: tiny CLI that drives the simulated accelerator through the C++ layer.
 #include "accel/host.hpp"
 #include <cstdio>

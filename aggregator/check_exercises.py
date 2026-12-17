@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: Apache-2.0
 """Show which exercises are still broken. Run it after each fix.
 
   python3 aggregator/check_exercises.py            your fixes

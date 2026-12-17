@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 #include "accel/driver.h"
 #include "accel/dma.h"
 #include "accel_hal.h"

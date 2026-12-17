@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 /* Typed command and completion queues built on the byte ring. */
 #ifndef ACCEL_QUEUES_H
 #define ACCEL_QUEUES_H

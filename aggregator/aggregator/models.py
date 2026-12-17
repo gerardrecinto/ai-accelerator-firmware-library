@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: Apache-2.0
 """Result records for the aggregator."""
 from dataclasses import dataclass
 

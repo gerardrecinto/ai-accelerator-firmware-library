@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: Apache-2.0
 """Simulated hardware workers. Each one produces a JSON report."""
 import json
 import random

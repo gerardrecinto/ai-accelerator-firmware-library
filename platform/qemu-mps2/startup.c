@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 /* Vector table and reset handler. This is what runs before main(). */
 #include <stdint.h>
 #include "accel_hal.h"

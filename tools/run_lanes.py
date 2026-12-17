@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: Apache-2.0
 """Run CI lanes (in parallel where they do not share a build dir) and write results.json.
 
   run_lanes.py --lanes api,unit,asan,tsan,qemu --jobs 4 --out artifacts/results.json

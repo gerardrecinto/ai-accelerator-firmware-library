@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: Apache-2.0
 """EXERCISE 3: thread join timeout.
 run_workers must return the finished results AND the indexes of workers that did
 not finish in time. A stuck board must not block us and must not vanish silently.

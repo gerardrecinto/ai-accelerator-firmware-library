@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: Apache-2.0
 def dedupe(results):
     best = {}
     for r in results:

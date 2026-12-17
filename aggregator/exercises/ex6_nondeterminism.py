@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: Apache-2.0
 """EXERCISE 6: nondeterministic aggregation.
 Same inputs must give byte-identical output on every run, whatever order the
 workers finish in. Today the output order follows the thread timing."""

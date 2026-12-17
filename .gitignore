@@ -7,3 +7,5 @@ build/
 __pycache__/
 .pytest_cache/
 artifacts/
+dashboard/db.sqlite3
+*.egg-info/

@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: Apache-2.0
 """EXERCISE 1: race condition.
 Eight threads each add 200. The total must be 1600. Fix Counter, not the test.
 Hint: what happens between reading self.n and writing it back?"""

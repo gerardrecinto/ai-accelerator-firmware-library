@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: Apache-2.0
 """Regression isolation for the SDK.
 
 Given a known-good baseline revision and a set of patches, this tool

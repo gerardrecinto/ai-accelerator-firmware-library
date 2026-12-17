@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# SPDX-License-Identifier: Apache-2.0
 # Build and test from independent repositories, at the SHAs pinned in a manifest.
 #   ci/build_split.sh REPOS_DIR MANIFEST WORKSPACE
 # Layout it creates (the same shape the monorepo has, so the sdk CMake works unchanged):

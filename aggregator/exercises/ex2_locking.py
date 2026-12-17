@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: Apache-2.0
 """EXERCISE 2: incorrect locking.
 Per-device totals must add up. There is a lock in add(). Why does it not help?"""
 import threading

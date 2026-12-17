@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# SPDX-License-Identifier: Apache-2.0
 # Reproduce one regression: baseline + one patch + one lane.
 #   regress/repro.sh 03-board-post-unlocked tsan [baseline-rev]
 set -euo pipefail

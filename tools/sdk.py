@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: Apache-2.0
 """SDK manifest tooling: pin component SHAs, check compatibility, hash the API.
 
   sdk.py api-hash <component>              print the normalized public header hash

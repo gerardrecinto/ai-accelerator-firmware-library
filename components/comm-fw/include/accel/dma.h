@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 /* Simulated DMA engine: copies a fixed number of bytes per tick and
  * bounds-checks the device side. This is a software model, not a real DMA. */
 #ifndef ACCEL_DMA_H

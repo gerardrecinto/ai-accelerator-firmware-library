@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: Apache-2.0
 """Rebuild a function coverage report from the serial log of a firmware run.
 
 The firmware prints lines like  COV:7e c0 ... (hex of one frame). We decode

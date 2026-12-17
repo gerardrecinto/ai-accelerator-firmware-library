@@ -1,4 +1,5 @@
 #!/usr/bin/env bash
+# SPDX-License-Identifier: Apache-2.0
 # One entry point for every CI lane. Jenkins calls this, so does a human.
 #   tools/lanes.sh api|unit|asan|tsan|gcov|llvm|tidy|cppcheck|qemu|all
 set -euo pipefail

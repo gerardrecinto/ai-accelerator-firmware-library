@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: Apache-2.0
 """Graders for the six exercises.
 
   pytest aggregator/exercises            grades YOUR fixes in exercises/

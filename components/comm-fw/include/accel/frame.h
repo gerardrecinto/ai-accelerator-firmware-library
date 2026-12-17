@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 /* Serial frame: 0x7E | type | len | payload[len] | crc16(hi,lo)
  * CRC-16/CCITT-FALSE over type, len and payload. */
 #ifndef ACCEL_FRAME_H

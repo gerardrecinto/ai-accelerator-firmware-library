@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 /* Single-producer single-consumer byte ring buffer.
  * Size must be a power of two so free-running counters stay correct
  * when they wrap at 2^32. */

@@ -1,0 +1,12 @@
+{% extends "builds/base.html" %}{% block body %}
+<p><a href="/">all builds</a></p><h1>{{ sdk.version }}</h1>
+<h2>Pinned components</h2>
+<table><tr><th>component</th><th>version</th><th>abi</th><th>sha</th></tr>
+{% for p in pins %}<tr><td>{{ p.name }}</td><td>{{ p.version }}</td><td>{{ p.abi }}</td><td><code>{{ p.sha|slice:":12" }}</code></td></tr>{% endfor %}</table>
+<h2>Lanes</h2>
+<table><tr><th>lane</th><th>status</th><th>seconds</th></tr>
+{% for r in runs %}<tr><td>{{ r.lane }}</td><td class="{{ r.status }}">{{ r.status }}</td><td>{{ r.seconds }}</td></tr>{% endfor %}</table>
+<h2>Coverage</h2>
+<table><tr><th>tool</th><th>file</th><th>line %</th></tr>
+{% for c in coverage %}<tr><td>{{ c.tool }}</td><td>{{ c.path }}</td><td>{{ c.percent|floatformat:1 }}</td></tr>
+{% empty %}<tr><td colspan="3">none ingested</td></tr>{% endfor %}</table>{% endblock %}

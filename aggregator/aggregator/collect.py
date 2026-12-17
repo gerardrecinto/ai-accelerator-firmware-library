@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: Apache-2.0
 """Collect JSON reports from many workers at the same time.
 
 Rules that make the result trustworthy:

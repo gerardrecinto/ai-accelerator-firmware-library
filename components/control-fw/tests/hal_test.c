@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 /* silent HAL for control-fw unit tests (no driver needed) */
 #include "accel_hal.h"
 void hal_puts(const char *s) { (void)s; }

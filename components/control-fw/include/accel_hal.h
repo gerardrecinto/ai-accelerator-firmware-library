@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 /* Minimal hardware abstraction layer. Two backends:
  *   components/driver-if/host      Linux/macOS process (tests, sanitizers, coverage)
  *   platform/qemu-mps2      bare-metal Cortex-M3 on QEMU */

@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 #include "accel/ctrlfw.h"
 #include "accel_hal.h"
 #include <string.h>

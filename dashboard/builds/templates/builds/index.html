@@ -1,0 +1,8 @@
+{% extends "builds/base.html" %}{% block body %}
+<h1>SDK builds</h1>
+<table><tr><th>SDK</th><th>mode</th><th>created</th><th>lanes</th><th>published</th></tr>
+{% for s in sdks %}<tr><td><a href="{% url 'sdk' s.version %}">{{ s.version }}</a></td><td>{{ s.mode }}</td><td>{{ s.created }}</td>
+<td class="{% if s.passed %}pass{% else %}fail{% endif %}">{% if s.passed %}all pass{% else %}failing or empty{% endif %}</td>
+<td>{% if s.promoted %}yes{% else %}no{% endif %}</td></tr>
+{% empty %}<tr><td colspan="5">No builds yet. Run <code>python manage.py ingest --manifest ...</code></td></tr>{% endfor %}
+</table>{% endblock %}

@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 /* Control firmware: the code that would run on the device's embedded
  * controller. Boots, pulls commands from the command queue, programs the
  * engine registers, handles completion by IRQ or polling, kicks the

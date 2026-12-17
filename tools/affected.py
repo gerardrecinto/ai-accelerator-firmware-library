@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: Apache-2.0
 """Which components does a patch touch, including everything that depends on them?
 
   git diff --name-only origin/main...HEAD | tools/affected.py

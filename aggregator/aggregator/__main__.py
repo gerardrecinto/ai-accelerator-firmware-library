@@ -1,3 +1,4 @@
+# SPDX-License-Identifier: Apache-2.0
 """python -m aggregator [--workers N] [--timeout S] [--binary PATH] [--out FILE]
 
 With --binary, every worker runs that program (for example build/unit/hwtest_host)

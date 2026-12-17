@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 /* Software model of the simulated accelerator engine ("the hardware").
  * Everything in model.c stands in for silicon. It advances one step per
  * accel_model_tick(). */

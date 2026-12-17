@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# SPDX-License-Identifier: Apache-2.0
 """Gate, package and publish an SDK candidate. Keeps the last known-good SDK.
 
   promote.py package  --manifest M --out DIR --build build/unit --elf build/qemu/hwtest.elf

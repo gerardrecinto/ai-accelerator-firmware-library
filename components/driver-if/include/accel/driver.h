@@ -1,3 +1,4 @@
+// SPDX-License-Identifier: Apache-2.0
 /* Device driver interface (host side). Stable C ABI. */
 #ifndef ACCEL_DRIVER_H
 #define ACCEL_DRIVER_H
