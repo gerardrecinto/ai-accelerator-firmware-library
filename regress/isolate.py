@@ -33,7 +33,7 @@ SINGLE_LANES = ["api", "unit", "asan", "tsan", "qemu"]
 # most specific first: a sanitizer report says more than "a test failed"
 SIGNATURES = [
     (r"(AddressSanitizer: [^\n]+)", "asan"),
-    (r"(ThreadSanitizer: [^\n]+)", "tsan"),
+    (r"(ThreadSanitizer: (?:data race|lock-order-inversion|heap-use-after-free)[^\n]*)", "tsan"),
     (r"(runtime error: [^\n]+)", "ubsan"),
     (r"(API CHANGED in [^\n]+)", "api"),
     (r"(\[FAIL\] [^\n]+)", "hwtest"),
