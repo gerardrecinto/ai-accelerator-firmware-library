@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.16)
-project(accelerator_firmware_lab C CXX)
+project(ai_accelerator_firmware_library C CXX)
 
 include(cmake/accel_options.cmake)
 set(ACCEL_BUILD_TESTS ON)

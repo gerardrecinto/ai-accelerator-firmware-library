@@ -42,6 +42,6 @@ Culprits found in 13 bisect steps:
 ## Reproduce
 
 ```
-docker run --rm -v $PWD:/work accel-lab:dev bash -c \
+docker run --rm -v $PWD:/work aiafl:dev bash -c \
   'regress/repro.sh 03-board-post-unlocked tsan'
 ```

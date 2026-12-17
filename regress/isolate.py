@@ -234,7 +234,7 @@ def write_report(out, rep):
     L += ["", "Culprits found in %d bisect steps:" % rep["bisect_steps"], ""]
     for c in rep["culprits"]:
         L.append("- `%s` %s" % (c["sha"][:8], c["subject"]))
-    L += ["", "## Reproduce", "", "```", "docker run --rm -v $PWD:/work accel-lab:dev bash -c \\",
+    L += ["", "## Reproduce", "", "```", "docker run --rm -v $PWD:/work aiafl:dev bash -c \\",
           "  'regress/repro.sh 03-board-post-unlocked tsan'", "```", ""]
     open(out + ".md", "w").write("\n".join(L))
 
