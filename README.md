@@ -35,7 +35,7 @@ Everything runs in the container, the same on Linux and Apple Silicon. Run all l
 | **Testing** | cmocka, GoogleTest, gcov + gcovr, llvm-profdata + llvm-cov, ASan, UBSan, TSan, clang-tidy, cppcheck |
 | **Coverage with no filesystem** | counters in RAM, CRC frames over the UART, report rebuilt on the host ([module 08](modules/08-testing-coverage/README.md)) |
 | **Regressions** | 4 patches (register mask, buffer overflow, race, bad init order), isolation tool: per-patch validation, all 11 combinations, `git bisect` over a mixed history, a report with reproduce commands ([sample](regress/report.md)) |
-| **build-board** | [build-board](https://github.com/gerardrecinto/build-board) reads this repo's coverage, test, cppcheck and size output and gates it, and vendors this repo as a submodule. It also has a Jenkins step, a Windows entry and [a map of a CI job description to commands](https://github.com/gerardrecinto/build-board/blob/main/docs/JD_MAP.md) |
+| **build-board** | [build-board](https://github.com/gerardrecinto/build-board) reads this repo's coverage, test, cppcheck and size output and gates it, and vendors this repo as a submodule. It also has a Jenkins step, a Windows entry and [a skill tree mapped to commands](https://github.com/gerardrecinto/build-board/blob/main/docs/SKILL_TREE.md) |
 | **Perf lane** | `tools/lanes.sh perf` times relu and matvec through the driver and writes p50, p95 and throughput JSON. A model on the host CPU, so it catches a slower patch and says nothing about real accelerator speed |
 | **Windows** | `tools/ci.bat` runs the Python tool tests, aggregator tests and license check on windows-latest |
 | **Build page** | small Django app with a SQL schema, REST API and coverage per file ([docs](docs/DASHBOARD.md)) |
