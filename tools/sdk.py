@@ -17,7 +17,8 @@ import re
 import subprocess
 import sys
 
-ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+# ACCEL_ROOT lets trusted tooling run against another checkout (tools/integrate.py)
+ROOT = os.path.abspath(os.environ.get("ACCEL_ROOT") or os.path.join(os.path.dirname(__file__), ".."))
 COMPONENTS = ["comm-fw", "control-fw", "driver-if", "host-os-layer"]
 WORKTREE = "WORKTREE"
 
@@ -57,6 +58,14 @@ def api_hash_of(files):
         h.update(name.encode())
         h.update(normalize(files[posix[name]].decode()).encode())
     return h.hexdigest()[:16]
+
+
+def tree_hash_of(files):
+    h = hashlib.sha256()
+    for name, data in sorted((n.replace(os.sep, "/"), d) for n, d in files.items()):
+        h.update(("%s\0%d\0" % (name, len(data))).encode())
+        h.update(data)
+    return h.hexdigest()
 
 
 def comp_prefix(repo_mode, name):
@@ -117,6 +126,7 @@ def cmd_api_record(a):
 def cmd_manifest(a):
     mode = "multirepo" if a.repos else "monorepo"
     comps = {}
+    times = []
     for c in COMPONENTS:
         repo = os.path.join(a.repos, c) if a.repos else ROOT
         if a.worktree:
@@ -125,10 +135,18 @@ def cmd_manifest(a):
             path = "." if a.repos else "components/%s" % c
             sha = sh("git", "log", "-1", "--format=%H", "--", path, cwd=repo)
         meta, version, files = load_component(repo, sha, comp_prefix(mode, c))
+        times.append(int(sh("git", "log", "-1", "--format=%ct", "HEAD" if sha == WORKTREE else sha, cwd=repo)))
         comps[c] = {"repo": repo if a.repos else "monorepo:components/%s" % c, "sha": sha,
-                    "version": version, "abi": meta["abi"], "api_hash": api_hash_of(files)}
-    now = datetime.datetime.now(datetime.timezone.utc)
+                    "version": version, "abi": meta["abi"], "api_hash": api_hash_of(files),
+                    "requires": meta.get("requires", {}), "sha256": tree_hash_of(files)}
     body = {"mode": mode, "components": comps}
+    if not a.repos:
+        # platform, tests and tools are build inputs too, so the whole commit identifies the SDK
+        body["source_commit"] = sh("git", "rev-parse", "HEAD")
+        times.append(int(sh("git", "log", "-1", "--format=%ct", "HEAD")))
+    # date from the commits, not the clock: the same sources always give the same version
+    epoch = int(os.environ.get("SOURCE_DATE_EPOCH") or max(times))
+    now = datetime.datetime.fromtimestamp(epoch, datetime.timezone.utc)
     digest = hashlib.sha256(json.dumps(body, sort_keys=True).encode()).hexdigest()[:8]
     out = {"sdk_version": "%s-%s" % (now.strftime("%Y.%m.%d"), digest),
            "created": now.strftime("%Y-%m-%dT%H:%M:%SZ"), **body}
@@ -137,8 +155,9 @@ def cmd_manifest(a):
     print("wrote %s  sdk_version=%s" % (a.out, out["sdk_version"]))
 
 
-def verify(manifest, repo_root=ROOT):
+def verify(manifest, repo_root=None):
     """Return a list of problems, empty if the pinned set is compatible."""
+    repo_root = repo_root or ROOT
     problems = []
     mode = manifest["mode"]
     comps = manifest["components"]
@@ -159,6 +178,8 @@ def verify(manifest, repo_root=ROOT):
         loaded[c] = (meta, version)
         if version != pin["version"]:
             problems.append("%s: manifest says %s but VERSION at the pinned sha is %s" % (c, pin["version"], version))
+        if "sha256" in pin and pin["sha256"] != tree_hash_of(files):
+            problems.append("%s: source checksum does not match the pinned sha" % c)
         now = api_hash_of(files)
         if now != meta["api_hash"]:
             problems.append("%s: public headers changed without re-recording the API hash (recorded %s, now %s)"

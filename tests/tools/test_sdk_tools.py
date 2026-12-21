@@ -73,7 +73,7 @@ def test_promote_then_immutable(tmp_path, manifest):
     assert json.loads((repo / "last-known-good.json").read_text())["sdk_version"] == version
     published = repo / "sdk" / version
     assert not os.access(published / "SHA256SUMS", os.W_OK) or os.geteuid() == 0
-    assert (published / "SHA256SUMS").read_text().count("\n") == 3
+    assert (published / "SHA256SUMS").read_text().count("\n") == 4
     # same version again is refused and does not change last-known-good
     assert run_promote(tmp_path, manifest, good_results(), repo) == 1
 

@@ -1,0 +1,45 @@
+name: sdk-integration
+on:
+  push:
+    branches: [main]
+  pull_request:
+# one run per branch; runs on main queue up so two publishes never overlap
+concurrency:
+  group: sdk-integration-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+permissions:
+  contents: read
+jobs:
+  integrate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+      BASE_REF: ${{ github.event_name == 'pull_request' && format('origin/{0}', github.base_ref) || github.event.before }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ env.HEAD_SHA }}
+          fetch-depth: 0
+      - name: Let ThreadSanitizer map memory
+        run: sudo sysctl -w vm.mmap_rnd_bits=28
+      - name: Build the dev image
+        run: docker build -t aiafl:dev .
+      - name: Publish the baseline, then validate this change against it
+        run: |
+          base=$(git merge-base "$BASE_REF" HEAD)
+          run() { docker run --rm --user "$(id -u):$(id -g)" -e HOME=/tmp -v "$PWD":/work aiafl:dev python3 tools/integrate.py "$@"; }
+          run run --commit "$base"
+          run run --commit "$HEAD_SHA"
+      - name: Same commit, same bytes
+        run: docker run --rm --user "$(id -u):$(id -g)" -e HOME=/tmp -v "$PWD":/work aiafl:dev python3 tools/integrate.py repro
+      - name: Reject a bad change, locate it, recover
+        run: docker run --rm --user "$(id -u):$(id -g)" -e HOME=/tmp -v "$PWD":/work aiafl:dev python3 tools/integrate.py demo
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: sdk-integration
+          path: |
+            artifacts/repo/
+            artifacts/integration/
+          if-no-files-found: ignore
