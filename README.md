@@ -5,7 +5,7 @@
 [![ci](https://github.com/gerardrecinto/ai-accelerator-firmware-library/actions/workflows/ci.yml/badge.svg)](https://github.com/gerardrecinto/ai-accelerator-firmware-library/actions/workflows/ci.yml)
 [![license](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE)
 
-A simulated AI accelerator SDK you can build, break, debug and ship, to learn how firmware is written, linked, run, instrumented, tested and integrated into a CI/CD platform. Real C firmware on a Cortex-M3 under QEMU, a C++ host layer, four independently versioned components, Jenkins and GitHub Actions pipelines, and 11 hands-on modules with a deliberately broken exercise in each.
+A simulated AI accelerator SDK you can build, break, debug and ship, to learn how firmware is written, linked, run, instrumented, tested and integrated into a CI/CD platform. Real C firmware on a Cortex-M3 under QEMU, a C++ host layer, four independently versioned components, Jenkins and GitHub Actions pipelines, and 12 hands-on modules with a deliberately broken exercise in each.
 
 The hardware is a model written for this repo. It is not any vendor's chip, and nothing here uses vendor code or documents. See [what is real and what is simulated](docs/LIMITATIONS.md).
 
@@ -54,7 +54,7 @@ More in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
 ## Learn by fixing it
 
-Eleven modules, easy to hard. Each has a colored diagram, a short idea, a memory aid, a runnable demo with real output, a broken exercise, a checker, interview questions with short answers, and a note on why it matters in CI.
+Twelve modules, easy to hard. Each has a colored diagram, a short idea, a memory aid, a runnable demo with real output, a broken exercise, a checker, interview questions with short answers, and a note on why it matters in CI.
 
 | # | module | you fix |
 |---|---|---|
@@ -69,6 +69,7 @@ Eleven modules, easy to hard. Each has a colored diagram, a short idea, a memory
 | 09 | [Manifest, compatibility gate, promotion](modules/09-cicd-manifest/README.md) | write the compatibility check |
 | 10 | [Regressions and git bisect](modules/10-regression-bisect/README.md) | find the bad commit |
 | 11 | [Concurrent Python aggregation](modules/11-python-aggregation/README.md) | six threading bugs |
+| 12 | [INT8 quantization kernels](modules/12-quantization/README.md) | truncation instead of rounding, an int8 accumulator, a 32-bit requantize product |
 
 ```
 modules/check.sh 01             # grades your fix, exercise fails until you fix it
@@ -105,7 +106,7 @@ tools/             lanes, run_lanes, sdk (manifest), promote, release, affected,
 regress/           four patches, isolation tool, sample report
 aggregator/        concurrent result collector + six exercises
 dashboard/         Django build and coverage page
-modules/           eleven learning modules
+modules/           twelve learning modules
 docs/              architecture, limits, roadmap, interview guide, branching, split guide
 ```
 

@@ -15,8 +15,8 @@ flags=""; [ -f "$m/flags" ] && flags=$(cat "$m/flags")
 CC=${CC:-gcc}
 out=$(mktemp)
 $CC -std=c11 -g -Wall -Wextra -fsanitize=address,undefined -fno-sanitize-recover=all \
-    -I../components/comm-fw/include -I../components/control-fw/include -I"$m/$variant" $flags \
-    "$m/test.c" "$m/$variant/impl.c" -o "$out" 2>&1 | head -30
+    -I../components/comm-fw/include -I../components/control-fw/include -I"$m/$variant" \
+    "$m/test.c" "$m/$variant/impl.c" $flags -o "$out" 2>&1 | head -30
 [ "${PIPESTATUS[0]}" -eq 0 ] || { echo "does not compile yet"; rm -f "$out"; exit 1; }
 timeout 20 "$out"; rc=$?
 rm -f "$out"
