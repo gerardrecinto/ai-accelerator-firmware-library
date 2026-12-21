@@ -1,0 +1,5 @@
+weights: 8 x 64, row magnitude 0.05 to 2.00
+per-tensor scale 0.01555: weight SQNR 44.0 dB, output SQNR 41.4 dB
+per-row scales:        weight SQNR 48.3 dB, output SQNR 41.2 dB
+row 0 weights only:    per-tensor 16.4 dB, per-row 48.6 dB
+output step 0.075 is the limit on both output numbers

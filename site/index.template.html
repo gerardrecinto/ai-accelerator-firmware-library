@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ai-accelerator-firmware-library: firmware, CI/CD and regressions you can break and fix</title>
-<meta name="description" content="A simulated AI accelerator SDK. Real C firmware on QEMU, a C++ host layer, four versioned components, CI pipelines, and 11 hands-on modules with a broken exercise in each.">
+<meta name="description" content="A simulated AI accelerator SDK. Real C firmware on QEMU, a C++ host layer, four versioned components, CI pipelines, and 12 hands-on modules with a broken exercise in each.">
 <meta name="color-scheme" content="light dark"><meta name="theme-color" content="#060a12">
 <meta property="og:title" content="ai-accelerator-firmware-library"><meta property="og:description" content="Build, break, debug and ship a simulated AI accelerator SDK.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%238b5cf6'/%3E%3Crect x='9' y='9' width='14' height='14' rx='3' fill='none' stroke='white' stroke-width='2.5'/%3E%3C/svg%3E">
@@ -14,7 +14,7 @@
 <header class="wrap hero"><div class="hg"><div>
 <span class="eyebrow"><b></b>Real firmware on QEMU. Simulated hardware, said plainly.</span>
 <h1>Firmware, CI/CD and regressions you can <em>break and fix.</em></h1>
-<p class="lead">A simulated AI accelerator SDK: C firmware on a Cortex-M3, a C++ host layer, four versioned components, pipelines, and 11 modules where something is broken on purpose.</p>
+<p class="lead">A simulated AI accelerator SDK: C firmware on a Cortex-M3, a C++ host layer, four versioned components, pipelines, and 12 modules where something is broken on purpose.</p>
 <div class="row"><div class="pill"><span>docker build -t aiafl:dev . &amp;&amp; docker run --rm --user "$(id -u):$(id -g)" -e HOME=/tmp -v "$PWD":/work aiafl:dev tools/lanes.sh qemu</span><button type="button" data-copy="docker build -t aiafl:dev . && docker run --rm --user &quot;$(id -u):$(id -g)&quot; -e HOME=/tmp -v &quot;$PWD&quot;:/work aiafl:dev tools/lanes.sh qemu">Copy</button></div>
 <a class="btn p" href="{{REPO}}#try-it-two-commands">Run it</a><a class="btn" href="{{REPO}}">Source</a></div></div>
 <div><div class="term rv" id="term"><div class="bar"><i></i><i></i><i></i><div class="tabs"><button type="button" aria-selected="true">qemu-system-arm mps2-an385</button></div></div><pre id="tp" aria-live="polite"></pre></div>
@@ -44,7 +44,7 @@
 </div></section>
 
 <section id="modules"><div class="wrap">
-<h2 class="rv">Eleven modules, easy to hard</h2>
+<h2 class="rv">Twelve modules, easy to hard</h2>
 <p class="sub rv">Each one: a colored diagram, a runnable demo with real output, a deliberately broken exercise with a checker, and interview questions with short answers.</p>
 <div class="mods">{{MODULES}}</div></div></section>
 
