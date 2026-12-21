@@ -23,6 +23,17 @@ HWTEST: 25/25 passed
 ```
 Everything runs in the container, the same on Linux and Apple Silicon. Run all lanes: `docker run --rm --user "$(id -u):$(id -g)" -e HOME=/tmp -v "$PWD":/work aiafl:dev tools/lanes.sh all` (about a minute after the build).
 
+## Known-good SDK pipeline
+
+A new commit becomes the SDK only if it passes every check. If not, the last good one stays and the first bad commit is named.
+
+```
+make integrate        # validate HEAD: publish or reject
+make integrate-demo   # good change, injected bug, located, reverted, about a minute
+```
+
+It builds with GCC and Clang as a dependency graph, boots the firmware on QEMU, and writes a manifest, CycloneDX SBOM and SHA-256 sums. How it works and what it does not do: [docs/SDK_PIPELINE.md](docs/SDK_PIPELINE.md).
+
 ## What is in it
 
 | | |
@@ -31,7 +42,7 @@ Everything runs in the container, the same on Linux and Apple Silicon. Run all l
 | **Host (C++17)** | RAII `Device`, move-only handles, a worker-thread `DeviceManager`, a thread-safe `CompletionBoard`, `extern "C"` boundary |
 | **Hardware on QEMU** | the same test source runs on the host and bare-metal on `mps2-an385` (Cortex-M3) with a real vector table, UART and NVIC |
 | **Four components** | `comm-fw`, `control-fw`, `driver-if`, `host-os-layer`: own version, ABI number, API hash and tests. Start as a monorepo, then [split into repos](docs/MONOREPO_TO_MULTIREPO.md) with one script |
-| **CI/CD** | [`Jenkinsfile`](Jenkinsfile) (patch validation, affected components only), [`Jenkinsfile.daily`](Jenkinsfile.daily) (pin SHAs, compatibility gate, build, test, immutable publish, last known-good), GitHub Actions running the same lanes |
+| **CI/CD** | [`Jenkinsfile`](Jenkinsfile) (patch validation, affected components only), [`Jenkinsfile.daily`](Jenkinsfile.daily) (pin SHAs, compatibility gate, build, test, immutable publish, last known-good), [`Jenkinsfile.integration`](Jenkinsfile.integration) (per commit, see above), GitHub Actions running the same lanes |
 | **Testing** | cmocka, GoogleTest, gcov + gcovr, llvm-profdata + llvm-cov, ASan, UBSan, TSan, clang-tidy, cppcheck |
 | **Coverage with no filesystem** | counters in RAM, CRC frames over the UART, report rebuilt on the host ([module 08](modules/08-testing-coverage/README.md)) |
 | **Regressions** | 4 patches (register mask, buffer overflow, race, bad init order), isolation tool: per-patch validation, all 11 combinations, `git bisect` over a mixed history, a report with reproduce commands ([sample](regress/report.md)) |
@@ -85,13 +96,15 @@ All of this ran in the Docker image (Ubuntu 24.04, arm64) when this was written.
 |---|---|---|
 | all lanes pass | `tools/lanes.sh all` | exit 0 |
 | firmware tests on QEMU Cortex-M3 | `tools/lanes.sh qemu` | 25/25 |
-| unit tests | `tools/lanes.sh unit` | 6 ctest suites: 24 cmocka tests, 9 + 3 GoogleTest tests, 25 hardware tests on the host |
+| unit tests | `tools/lanes.sh unit` | 7 ctest suites: 24 cmocka tests, 9 + 3 GoogleTest tests, 25 hardware tests on the host, a benchmark smoke test |
 | sanitizers | `tools/lanes.sh asan`, `tsan` | clean, with ASan + UBSan and with TSan |
 | gcc coverage | `tools/lanes.sh gcov` | 93% of 705 lines in component sources |
 | llvm coverage | `tools/lanes.sh llvm` | 92.7% lines, 98.9% functions, 79.8% branches |
-| tool tests | `pytest tests/tools aggregator/tests` | 27 passed |
+| tool tests | `pytest tests/tools aggregator/tests` | 52 passed |
 | every module | `tools/check_modules.sh` | every solution passes, every exercise fails |
 | regression isolation | `python3 regress/isolate.py` | 4 culprits in 13 bisect steps |
+| known-good pipeline | `make integrate-demo` | bad commit rejected and located, revert published |
+| same commit, same bytes | `make integrate-repro` | identical package and SBOM from two folders |
 | repo split | `tools/split_repos.sh` + `ci/build_split.sh` | builds and tests from 5 repos at pinned SHAs |
 
 Not verified: the Jenkinsfiles on a live Jenkins (every command they call is run here), x86_64 and Windows hosts, and anything about timing on real silicon. Details in [docs/LIMITATIONS.md](docs/LIMITATIONS.md).
@@ -102,7 +115,7 @@ Not verified: the Jenkinsfiles on a live Jenkins (every command they call is run
 components/        comm-fw  control-fw  driver-if  host-os-layer   (each: VERSION, component.json, CMake, tests)
 platform/          QEMU mps2-an385: startup, linker script, UART/NVIC HAL, coverage hooks
 tests/             hardware tests (host + QEMU), integration, tool tests
-tools/             lanes, run_lanes, sdk (manifest), promote, release, affected, split, cov_report
+tools/             integrate (known-good pipeline), lanes, run_lanes, sdk (manifest), promote, release, affected, split, cov_report
 regress/           four patches, isolation tool, sample report
 aggregator/        concurrent result collector + six exercises
 dashboard/         Django build and coverage page

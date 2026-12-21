@@ -13,7 +13,7 @@ INC = -Icomponents/comm-fw/include -Icomponents/control-fw/include \
       -Icomponents/driver-if/include -Itests/hw
 CPU = -mcpu=cortex-m3 -mthumb
 CFLAGS = $(CPU) -std=c11 -g $(OPT) -Wall -Wextra -Werror $(INC) \
-         -ffunction-sections -fdata-sections -DACCEL_TARGET_MMIO=0x21F00000u \
+         -ffunction-sections -fdata-sections -ffile-prefix-map=$(CURDIR)=. -DACCEL_TARGET_MMIO=0x21F00000u \
          -MMD -MP
 LDFLAGS = $(CPU) -nostartfiles -specs=nano.specs -specs=nosys.specs \
           -Tplatform/qemu-mps2/linker.ld -Wl,--gc-sections -Wl,-Map=$(BUILD)/hwtest.map
@@ -67,3 +67,13 @@ docker-shell: docker-build
 	docker run --rm -it --user "$$(id -u):$$(id -g)" -e HOME=/tmp -v "$(CURDIR)":/work $(IMAGE) bash
 docker-test: docker-build
 	docker run --rm --user "$$(id -u):$$(id -g)" -e HOME=/tmp -v "$(CURDIR)":/work $(IMAGE) tools/lanes.sh all
+
+# ---- known-good SDK integration (tools/integrate.py), runs in the container ----
+DOCKER_RUN = docker run --rm --user "$$(id -u):$$(id -g)" -e HOME=/tmp -v "$(CURDIR)":/work $(IMAGE)
+.PHONY: integrate integrate-demo integrate-repro
+integrate: docker-build
+	$(DOCKER_RUN) python3 tools/integrate.py run
+integrate-demo: docker-build
+	$(DOCKER_RUN) python3 tools/integrate.py demo
+integrate-repro: docker-build
+	$(DOCKER_RUN) python3 tools/integrate.py repro

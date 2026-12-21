@@ -1,0 +1,23 @@
+// Known-good SDK integration: validate the checked out commit against the last known-good SDK,
+// publish it if every job passes, otherwise reject it and name the first bad commit.
+// The logic is in tools/integrate.py so a laptop, GitHub Actions and Jenkins behave the same.
+pipeline {
+  agent { docker { image 'aiafl:dev'; args '-u root' } }
+  options { timestamps(); timeout(time: 45, unit: 'MINUTES'); disableConcurrentBuilds() }
+  parameters {
+    // keep this on storage that survives workspace cleanup, and mount it into the agent
+    string(name: 'STORE', defaultValue: 'artifacts/repo', description: 'published SDKs and last-known-good.json')
+  }
+  stages {
+    stage('Integrate') {
+      steps { sh 'python3 tools/integrate.py run --store "$STORE"' }
+    }
+    stage('Reproducible') {
+      steps { sh 'python3 tools/integrate.py repro' }
+    }
+  }
+  post {
+    always { archiveArtifacts artifacts: 'artifacts/integration/**', allowEmptyArchive: true }
+    failure { echo 'Not published. The last known-good SDK is unchanged.' }
+  }
+}
