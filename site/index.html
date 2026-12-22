@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ai-accelerator-firmware-library: firmware, CI/CD and regressions you can break and fix</title>
-<meta name="description" content="A simulated AI accelerator SDK. Real C firmware on QEMU, a C++ host layer, four versioned components, CI pipelines, and 12 hands-on modules with a broken exercise in each.">
+<meta name="description" content="A simulated AI accelerator SDK. Real C firmware on QEMU, a C++ host layer, four versioned components, a known-good SDK pipeline, and 12 hands-on modules with a broken exercise in each.">
 <meta name="color-scheme" content="light dark"><meta name="theme-color" content="#060a12">
 <meta property="og:title" content="ai-accelerator-firmware-library"><meta property="og:description" content="Build, break, debug and ship a simulated AI accelerator SDK.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%238b5cf6'/%3E%3Crect x='9' y='9' width='14' height='14' rx='3' fill='none' stroke='white' stroke-width='2.5'/%3E%3C/svg%3E">
@@ -120,14 +120,14 @@ svg.ar .dev rect{stroke:var(--c)}svg.ar .host rect{stroke:var(--a)}svg.ar .link 
 </style></head><body>
 <a class="skip" href="#main">Skip to content</a><div class="progress" aria-hidden="true"></div><div class="bgfx" aria-hidden="true"></div>
 <nav class="top"><div class="wrap"><a class="logo" href="#"><i></i>ai-accelerator-firmware-library</a><span class="sp"></span>
-<a class="l h" href="#break">Break it</a><a class="l h" href="#arch">Architecture</a><a class="l h" href="#modules">Modules</a>
+<a class="l h" href="#break">Break it</a><a class="l h" href="#sdk">SDK pipeline</a><a class="l h" href="#arch">Architecture</a><a class="l h" href="#modules">Modules</a>
 <a class="l" href="https://github.com/gerardrecinto/ai-accelerator-firmware-library">GitHub</a><button class="ib" id="theme" aria-label="Toggle light and dark">&#9680;</button></div></nav>
 <main id="main">
 <header class="wrap hero"><div class="hg"><div>
 <span class="eyebrow"><b></b>Real firmware on QEMU. Simulated hardware, said plainly.</span>
 <h1>Firmware, CI/CD and regressions you can <em>break and fix.</em></h1>
-<p class="lead">A simulated AI accelerator SDK: C firmware on a Cortex-M3, a C++ host layer, four versioned components, pipelines, and 12 modules where something is broken on purpose.</p>
-<div class="row"><div class="pill"><span>docker build -t aiafl:dev . &amp;&amp; docker run --rm --user "$(id -u):$(id -g)" -e HOME=/tmp -v "$PWD":/work aiafl:dev tools/lanes.sh qemu</span><button type="button" data-copy="docker build -t aiafl:dev . && docker run --rm --user &quot;$(id -u):$(id -g)&quot; -e HOME=/tmp -v &quot;$PWD&quot;:/work aiafl:dev tools/lanes.sh qemu">Copy</button></div>
+<p class="lead">A simulated AI accelerator SDK: C firmware on a Cortex-M3, a C++ host layer, four versioned components, a known-good SDK pipeline, and 12 modules where something is broken on purpose.</p>
+<div class="row"><div class="pill"><span>git clone https://github.com/gerardrecinto/ai-accelerator-firmware-library &amp;&amp; cd ai-accelerator-firmware-library &amp;&amp; docker build -t aiafl:dev . &amp;&amp; docker run --rm --user "$(id -u):$(id -g)" -e HOME=/tmp -v "$PWD":/work aiafl:dev tools/lanes.sh qemu</span><button type="button" data-copy="git clone https://github.com/gerardrecinto/ai-accelerator-firmware-library && cd ai-accelerator-firmware-library && docker build -t aiafl:dev . && docker run --rm --user &quot;$(id -u):$(id -g)&quot; -e HOME=/tmp -v &quot;$PWD&quot;:/work aiafl:dev tools/lanes.sh qemu">Copy</button></div>
 <a class="btn p" href="https://github.com/gerardrecinto/ai-accelerator-firmware-library#try-it-two-commands">Run it</a><a class="btn" href="https://github.com/gerardrecinto/ai-accelerator-firmware-library">Source</a></div></div>
 <div><div class="term rv" id="term"><div class="bar"><i></i><i></i><i></i><div class="tabs"><button type="button" aria-selected="true">qemu-system-arm mps2-an385</button></div></div><pre id="tp" aria-live="polite"></pre></div>
 <p class="sub" style="margin:12px 2px 0;font-size:14px">The real output of the firmware tests, booted on QEMU.</p></div></div></header>
@@ -140,6 +140,29 @@ svg.ar .dev rect{stroke:var(--c)}svg.ar .host rect{stroke:var(--a)}svg.ar .link 
 <h2 class="rv" style="margin-top:46px;font-size:1.4rem">Then let git bisect find all four</h2>
 <p class="sub rv">The patches are mixed into a history with unrelated commits. The tool bisects, reverse-applies the culprit, and bisects again.</p>
 <div class="card rv"><div class="row" style="padding:14px 16px 0"><button class="btn p" id="bs" type="button">Run the bisect</button><span class="sub" id="bt" style="margin:0"></span></div><ul class="hist" id="hs"></ul></div>
+</div></section>
+
+<section id="sdk"><div class="wrap">
+<h2 class="rv">Only a good SDK replaces the last good one</h2>
+<p class="sub rv">Each commit is compared with the last known-good SDK, built with GCC and Clang as a dependency graph and booted on QEMU. If anything fails, the old SDK stays and the first bad commit is named. A pass publishes a package with a manifest, SBOM and SHA-256 sums, and the same commit builds the same bytes.</p>
+<div class="row rv" style="margin-bottom:14px"><div class="pill"><span>make integrate-demo</span><button type="button" data-copy="make integrate-demo">Copy</button></div><a class="btn" href="https://github.com/gerardrecinto/ai-accelerator-firmware-library/blob/main/docs/SDK_PIPELINE.md">How it works</a></div>
+<div class="term rv"><div class="bar"><i></i><i></i><i></i><div class="tabs"><button type="button" aria-selected="true">recorded demo, trimmed</button></div></div><pre style="height:auto;max-height:none;white-space:pre-wrap">=== 1. publish the current commit as the first known-good
+PROMOTED 2026.12.21-23a7493b
+=== 2. three new commits, one has a buffer overflow: rejected and located
+changed since known-good: comm-fw
+REJECTED 2026.12.22-105f432f
+  - unit failed
+  - unit:clang failed
+  - asan failed
+  - tsan failed
+  - qemu failed
+  - first bad commit 1cae4473 comm-fw: tune ring wrap (git revert 1cae4473)
+last known-good stays: 2026.12.21-23a7493b
+=== 3. revert the culprit: published again
+changed since known-good: no component sources
+PROMOTED 2026.12.22-417f7b22
+demo passed: known-good went 2026.12.21-23a7493b -&gt; 2026.12.22-417f7b22</pre></div>
+<p class="sub rv" style="margin-top:12px;font-size:14px">Needs a clone, Docker and make. The lock is a local file lock and packages are not signed.</p>
 </div></section>
 
 <section id="arch"><div class="wrap">

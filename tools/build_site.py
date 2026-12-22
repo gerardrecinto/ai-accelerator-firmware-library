@@ -3,7 +3,8 @@
 """Write site/index.html from site/index.template.html.
 
 Data on the page is real: the QEMU run is site/hwtest.log, the regression results are
-regress/report.json, the modules come from modules/*/README.md.
+regress/report.json, the SDK pipeline output is
+site/sdk-demo.log (trimmed from `make integrate-demo`), the modules come from modules/*/README.md.
   tools/build_site.py          write the page
   tools/build_site.py --check  fail if the committed page is stale
 """
@@ -44,6 +45,8 @@ def build():
                         "flaky": p.get("flaky_lanes", [])})
     hist = [{"sha": c[0][:8], "msg": c[1], "cul": any(c[0] == x["sha"] for x in rep["culprits"])} for c in rep["history"]]
     log = [ln for ln in open(os.path.join(ROOT, "site", "hwtest.log")).read().splitlines() if ln.strip()]
+    demo = open(os.path.join(ROOT, "site", "sdk-demo.log"), encoding="utf-8").read().strip()
+    demo = demo.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
     mods = modules()
     cards = "".join(
         f'<a class="card mod rv" href="{REPO}/tree/main/modules/{m["dir"]}"><span class="n">MODULE {m["n"]}</span>'
@@ -53,7 +56,7 @@ def build():
             .replace("{{COMMON}}", open(os.path.join(ROOT, "site", "common.js")).read())
             .replace("{{PATCHES}}", j({"patches": patches, "lanes": lanes, "hist": hist, "steps": rep["bisect_steps"],
                                        "culprits": len(rep["culprits"]), "combos": len(rep["combos"])}))
-            .replace("{{LOG}}", j(log)).replace("{{MODULES}}", cards).replace("{{REPO}}", REPO))
+            .replace("{{LOG}}", j(log)).replace("{{MODULES}}", cards).replace("{{SDKLOG}}", demo).replace("{{REPO}}", REPO))
     if "{{" in page:
         raise SystemExit("unreplaced placeholder")
     return page
