@@ -41,7 +41,7 @@ flowchart LR
 
 The four components depend on each other in a line, so the parallel work comes from the two compilers and the test lanes. The scheduler reads `requires` in each `component.json`, so a component with no dependency on the others would run beside them. A failed job skips only what depends on it.
 
-`unit` includes the cross-component integration tests. `qemu` boots the firmware on a simulated Cortex-M3. The firmware is built with GCC only; Clang builds the host libraries and tests.
+`unit` includes the cross-component integration tests. `qemu` boots the firmware on a simulated Cortex-M3. The published firmware is built with GCC. The RISC-V and Clang firmware builds are in `tools/lanes.sh matrix`, which CI runs and this pipeline does not.
 
 ## What gets a candidate rejected
 

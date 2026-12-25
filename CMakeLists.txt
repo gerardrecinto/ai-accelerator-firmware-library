@@ -18,6 +18,13 @@ target_link_libraries(hwtest_host accel_driver)
 add_test(NAME hw_sim_host COMMAND hwtest_host)
 set_tests_properties(hw_sim_host PROPERTIES ENVIRONMENT "ACCEL_QUIET=1")
 
+# the small C library of the RISC-V target
+find_library(CMOCKA cmocka REQUIRED)
+add_executable(test_libc tests/platform/test_libc.c)
+target_compile_options(test_libc PRIVATE -Wall -Wextra -Werror)
+target_link_libraries(test_libc ${CMOCKA})
+add_test(NAME target_libc COMMAND test_libc)
+
 # cross-component integration tests
 find_package(GTest REQUIRED)
 add_executable(test_integration tests/integration/test_integration.cpp)

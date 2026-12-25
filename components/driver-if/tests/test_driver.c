@@ -7,6 +7,7 @@
 #include <cmocka.h>
 #include "accel/driver.h"
 #include "accel/model.h"
+#include "accel_hal.h"
 
 static void test_open_close_and_abi(void **s)
 {
@@ -63,6 +64,30 @@ static void test_each_op_matches_reference(void **s)
     }
 }
 
+static void count_irq(void *n)
+{
+    ++*(int *)n;
+}
+
+static void test_device_at_fixed_address_uses_the_irq_line(void **s)
+{
+    (void)s;
+    static accel_regs_t regs;
+    accel_cfg_t cfg = { .use_irq = 1, .regs = &regs };
+    accel_dev_t *d;
+    int8_t in[4] = { -1, 2, -3, 4 }, out[4];
+    accel_job_t j = { OP_RELU, in, 4, NULL, 0, out, 4 };
+    assert_int_equal(accel_dev_open(&d, &cfg), ACCEL_OK);
+    assert_int_equal(accel_run(d, &j), ACCEL_OK);
+
+    /* take the line away: the interrupt lands here, so the job cannot finish */
+    int irqs = 0;
+    hal_irq_set_handler(count_irq, &irqs);
+    assert_int_equal(accel_run(d, &j), ACCEL_E_TIMEOUT);
+    assert_int_equal(irqs, 1);
+    accel_dev_close(d);
+}
+
 static void test_fault_mapping_and_recovery(void **s)
 {
     (void)s;
@@ -97,6 +122,7 @@ int main(void)
         cmocka_unit_test(test_open_close_and_abi),
         cmocka_unit_test(test_job_validation),
         cmocka_unit_test(test_each_op_matches_reference),
+        cmocka_unit_test(test_device_at_fixed_address_uses_the_irq_line),
         cmocka_unit_test(test_fault_mapping_and_recovery),
         cmocka_unit_test(test_strerror),
     };

@@ -5,7 +5,7 @@
 [![ci](https://github.com/gerardrecinto/ai-accelerator-firmware-library/actions/workflows/ci.yml/badge.svg)](https://github.com/gerardrecinto/ai-accelerator-firmware-library/actions/workflows/ci.yml)
 [![license](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE)
 
-A simulated AI accelerator SDK you can build, break, debug and ship, to learn how firmware is written, linked, run, instrumented, tested and integrated into a CI/CD platform. Real C firmware on a Cortex-M3 under QEMU, a C++ host layer, four independently versioned components, Jenkins and GitHub Actions pipelines, and 12 hands-on modules with a deliberately broken exercise in each.
+A simulated AI accelerator SDK you can build, break, debug and ship, to learn how firmware is written, linked, run, instrumented, tested and integrated into a CI/CD platform. Real C firmware for Cortex-M3 and RISC-V, booted on QEMU, a C++ host layer, four independently versioned components, Jenkins and GitHub Actions pipelines, and 12 hands-on modules with a deliberately broken exercise in each.
 
 The hardware is a model written for this repo. It is not any vendor's chip, and nothing here uses vendor code or documents. See [what is real and what is simulated](docs/LIMITATIONS.md).
 
@@ -40,7 +40,7 @@ It builds with GCC and Clang as a dependency graph, boots the firmware on QEMU, 
 |---|---|
 | **Firmware (C)** | ring buffers, command and completion queues, CRC-16 framing, simulated DMA, a register map with MMIO at a fixed address, boot and startup code, a linker script, IRQ and polling completion, a watchdog, fault injection and recovery |
 | **Host (C++17)** | RAII `Device`, move-only handles, a worker-thread `DeviceManager`, a thread-safe `CompletionBoard`, `extern "C"` boundary |
-| **Hardware on QEMU** | the same test source runs on the host and bare-metal on `mps2-an385` (Cortex-M3) with a real vector table, UART and NVIC |
+| **Hardware on QEMU** | the same 25 tests run on the host and bare-metal on two boards: `mps2-an385` (Cortex-M3, vector table and NVIC) and `virt` (RV32IMAC, trap handler and CLINT). GCC builds both, and so does Clang with LLD: `tools/lanes.sh matrix` |
 | **Four components** | `comm-fw`, `control-fw`, `driver-if`, `host-os-layer`: own version, ABI number, API hash and tests. Start as a monorepo, then [split into repos](docs/MONOREPO_TO_MULTIREPO.md) with one script |
 | **CI/CD** | [`Jenkinsfile`](Jenkinsfile) (patch validation, affected components only), [`Jenkinsfile.daily`](Jenkinsfile.daily) (pin SHAs, compatibility gate, build, test, immutable publish, last known-good), [`Jenkinsfile.integration`](Jenkinsfile.integration) (per commit, see above), GitHub Actions running the same lanes |
 | **Testing** | cmocka, GoogleTest, gcov + gcovr, llvm-profdata + llvm-cov, ASan, UBSan, TSan, clang-tidy, cppcheck |
@@ -96,11 +96,12 @@ All of this ran in the Docker image (Ubuntu 24.04, arm64) when this was written.
 |---|---|---|
 | all lanes pass | `tools/lanes.sh all` | exit 0 |
 | firmware tests on QEMU Cortex-M3 | `tools/lanes.sh qemu` | 25/25 |
-| unit tests | `tools/lanes.sh unit` | 7 ctest suites: 24 cmocka tests, 9 + 3 GoogleTest tests, 25 hardware tests on the host, a benchmark smoke test |
+| same tests, two CPUs, two compilers | `tools/lanes.sh matrix` | 25/25 four times |
+| unit tests | `tools/lanes.sh unit` | 8 ctest suites: 30 cmocka tests, 9 + 3 GoogleTest tests, 25 hardware tests on the host, a benchmark smoke test |
 | sanitizers | `tools/lanes.sh asan`, `tsan` | clean, with ASan + UBSan and with TSan |
-| gcc coverage | `tools/lanes.sh gcov` | 93% of 705 lines in component sources |
-| llvm coverage | `tools/lanes.sh llvm` | 92.7% lines, 98.9% functions, 79.8% branches |
-| tool tests | `pytest tests/tools aggregator/tests` | 52 passed |
+| gcc coverage | `tools/lanes.sh gcov` | 93% of 708 lines in component sources |
+| llvm coverage | `tools/lanes.sh llvm` | 92.7% lines, 98.9% functions, 80.5% branches |
+| tool tests | `pytest tests/tools aggregator/tests` | 55 passed |
 | every module | `tools/check_modules.sh` | every solution passes, every exercise fails |
 | regression isolation | `python3 regress/isolate.py` | 4 culprits in 13 bisect steps |
 | known-good pipeline | `make integrate-demo` | bad commit rejected and located, revert published |
@@ -113,7 +114,7 @@ Not verified: the Jenkinsfiles on a live Jenkins (every command they call is run
 
 ```
 components/        comm-fw  control-fw  driver-if  host-os-layer   (each: VERSION, component.json, CMake, tests)
-platform/          QEMU mps2-an385: startup, linker script, UART/NVIC HAL, coverage hooks
+platform/          one folder per QEMU board (Cortex-M3, RV32): startup, linker script, HAL. common/: shared parts
 tests/             hardware tests (host + QEMU), integration, tool tests
 tools/             integrate (known-good pipeline), lanes, run_lanes, sdk (manifest), promote, release, affected, split, cov_report
 regress/           four patches, isolation tool, sample report
@@ -125,6 +126,6 @@ docs/              architecture, limits, roadmap, interview guide, branching, sp
 
 ## Contributing
 
-Small patches, plain words. See [CONTRIBUTING.md](CONTRIBUTING.md). Good first ideas: a Klocwork or Parasoft report importer, a RISC-V target, a custom QEMU device for the engine, x86_64 results.
+Small patches, plain words. See [CONTRIBUTING.md](CONTRIBUTING.md). Good first ideas: a Klocwork or Parasoft report importer, a custom QEMU device for the engine, x86_64 results.
 
 Apache-2.0. Thanks for reading it.

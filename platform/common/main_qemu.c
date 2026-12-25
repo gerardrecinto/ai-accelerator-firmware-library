@@ -8,7 +8,7 @@ void cov_export(void);
 
 int main(void)
 {
-    hal_puts("ai-accelerator-firmware-library: QEMU mps2-an385 (Cortex-M3), simulated device\n");
+    hal_puts("ai-accelerator-firmware-library: QEMU " ACCEL_BOARD ", simulated device\n");
     int fails = hwtests_run();
 #ifdef ACCEL_COV
     cov_export();

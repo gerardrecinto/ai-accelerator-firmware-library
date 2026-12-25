@@ -12,7 +12,7 @@ import subprocess
 import sys
 import time
 
-DEFAULT = "api,unit,asan,tsan,gcov,llvm,tidy,cppcheck,qemu"
+DEFAULT = "api,unit,asan,tsan,gcov,llvm,tidy,cppcheck,qemu,matrix"
 
 
 def run_lane(lane, cwd, log_dir):

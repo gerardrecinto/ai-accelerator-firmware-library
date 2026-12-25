@@ -31,7 +31,7 @@ pipeline {
     }
     stage('Build and test') {
       steps {
-        sh 'python3 tools/run_lanes.py --lanes api,unit,asan,tsan,gcov,llvm,tidy,cppcheck,qemu --jobs 4 --out artifacts/results.json'
+        sh 'python3 tools/run_lanes.py --lanes api,unit,asan,tsan,gcov,llvm,tidy,cppcheck,qemu,matrix --jobs 4 --out artifacts/results.json'
       }
     }
     stage('Hardware tests on the lab') {

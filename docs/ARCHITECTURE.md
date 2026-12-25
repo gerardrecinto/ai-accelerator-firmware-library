@@ -44,7 +44,7 @@ Each has `VERSION` and `component.json` (ABI number, required ABI and version ra
 - Fault injection: `FI_HANG` (never finishes), `FI_BAD_RESULT` (flips a bit in the output once), `FI_DMA_ERR` (device DMA error once). A watchdog expires if firmware stops kicking it.
 - Completion: by IRQ or by polling STATUS, selected at open.
 
-On the host the registers are a heap struct. On QEMU they sit at a fixed address (`0x21F00000`) placed by the linker script, so firmware reaches them through a `volatile` pointer the way real code reaches MMIO. In both cases the engine itself is C code that steps once per tick, not hardware. QEMU gives a real Cortex-M3 core running real startup code, a real vector table, a real UART and a real NVIC (the model pends IRQ0 to signal completion). It does not give a custom device.
+On the host the registers are a heap struct. On QEMU they sit at a fixed address (`0x21F00000` on Cortex-M3, `0x81F00000` on RISC-V) placed by the linker script, so firmware reaches them through a `volatile` pointer the way real code reaches MMIO. In both cases the engine itself is C code that steps once per tick, not hardware. QEMU gives a real Cortex-M3 core running real startup code, a real vector table, a real UART and a real NVIC (the model pends IRQ0 to signal completion). It does not give a custom device.
 
 ## Build and CI shape
 
@@ -52,7 +52,7 @@ On the host the registers are a heap struct. On QEMU they sit at a fixed address
 flowchart LR
   patch[patch / PR]:::a -->|webhook| aff[affected.py: touched + dependents]:::d
   aff --> par[parallel component builds]:::c
-  par --> lanes[api, unit, asan, tsan, tidy, cppcheck, qemu]:::b
+  par --> lanes[api, unit, asan, tsan, tidy, cppcheck, qemu, matrix]:::b
   daily[daily cron]:::a --> pin[pin SHAs: sdk-manifest.json]:::d --> gate{compat gate}:::d
   gate --> all[all lanes + coverage + lab]:::b --> pkg[package]:::c --> pub[(immutable artifact repo)]:::b
   pub --> lkg[last-known-good.json]:::a
@@ -64,7 +64,7 @@ flowchart LR
 ```
 
 - Host builds: CMake + Ninja (`CMakeLists.txt`, one `CMakeLists.txt` per component). Options: `-DACCEL_SANITIZE=address,undefined|thread`, `-DACCEL_COVERAGE=gcc|llvm`.
-- Bare metal: GNU Make (`Makefile`) with `arm-none-eabi-gcc`, `-MMD` dependency files, a hand-written linker script and startup code.
+- Bare metal: GNU Make (`Makefile`), `-MMD` dependency files, a hand-written linker script and startup code per board. `make fw` builds for Cortex-M3 with GCC. `make fw TARGET=riscv TOOLCHAIN=clang` changes the CPU and the compiler.
 - Lanes: `tools/lanes.sh` is the one entry point. Jenkins, GitHub Actions and a person all call it.
 - Results: `tools/run_lanes.py` writes `results.json`. `dashboard/` (Django, SQLite) ingests it with the manifest and coverage and serves a build page and a small REST API.
 

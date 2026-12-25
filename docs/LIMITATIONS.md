@@ -4,7 +4,7 @@ Read this before you quote a number from this repo.
 
 **Simulated hardware**
 - The accelerator is a C model with an invented register map. It resembles no real product. Registers behave like registers (volatile, fixed address on target) but write-1-to-clear is faked with a companion IRQ_CLR register because plain memory cannot see writes.
-- QEMU `mps2-an385` is a Cortex-M3 board. The device sits in firmware, not in QEMU. A custom QEMU device model would be more faithful and is not done here.
+- QEMU `mps2-an385` is a Cortex-M3 board and `virt` is a generic RISC-V one, run here as RV32IMAC. The device sits in firmware, not in QEMU. Its interrupt is raised by software, but it goes through the board's interrupt controller (NVIC, CLINT) and the real handler. A custom QEMU device model would be more faithful and is not done here.
 - QEMU TCG is not cycle accurate. Nothing in this repo reports a performance number for the target. "Ticks" are simulation steps.
 
 **Coverage**

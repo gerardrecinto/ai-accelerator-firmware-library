@@ -43,7 +43,7 @@ pipeline {
     }
     stage('Integrated lanes') {
       when { expression { env.AFFECTED != '[]' } }
-      steps { sh 'python3 tools/run_lanes.py --lanes api,unit,asan,tsan,tidy,cppcheck,qemu --jobs 4 --out artifacts/results.json' }
+      steps { sh 'python3 tools/run_lanes.py --lanes api,unit,asan,tsan,tidy,cppcheck,qemu,matrix --jobs 4 --out artifacts/results.json' }
     }
   }
   post {

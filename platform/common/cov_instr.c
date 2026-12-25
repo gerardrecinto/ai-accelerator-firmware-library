@@ -21,10 +21,8 @@ static uint32_t g_cov_overflow; /* entries that found no free slot */
 
 #define NOINSTR __attribute__((no_instrument_function))
 
-NOINSTR void __cyg_profile_func_enter(void *fn, void *call_site)
+static NOINSTR void count(uint32_t addr)
 {
-    (void)call_site;
-    uint32_t addr = (uint32_t)(uintptr_t)fn & ~1u;
     uint32_t i = ((addr >> 1) * 2654435761u) >> 24; /* top 8 bits of a multiplicative hash */
     for (uint32_t probe = 0; probe < COV_SLOTS; probe++, i = (i + 1) & (COV_SLOTS - 1)) {
         if (g_cov[i].addr == addr) {
@@ -39,6 +37,14 @@ NOINSTR void __cyg_profile_func_enter(void *fn, void *call_site)
         }
     }
     g_cov_overflow++;
+}
+
+NOINSTR void __cyg_profile_func_enter(void *fn, void *call_site)
+{
+    (void)call_site;
+    uint32_t irq = hal_irq_save(); /* interrupt handlers are counted in the same table */
+    count((uint32_t)(uintptr_t)fn & ~1u);
+    hal_irq_restore(irq);
 }
 
 NOINSTR void __cyg_profile_func_exit(void *fn, void *call_site)

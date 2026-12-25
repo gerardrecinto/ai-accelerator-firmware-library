@@ -46,6 +46,15 @@ static void irq_trampoline(void *ctx)
     ctrlfw_isr(&((accel_dev_t *)ctx)->fw);
 }
 
+/* A device at a fixed address has a real interrupt line, so its interrupt goes
+ * through the interrupt controller. Heap devices are many per process and call
+ * their own handler. */
+static void raise_line(void *ctx)
+{
+    (void)ctx;
+    hal_irq_pend();
+}
+
 /* one unit of simulated time: firmware loop body, then the hardware */
 static void sim_step(accel_dev_t *d)
 {
@@ -124,7 +133,7 @@ accel_status_t accel_dev_open(accel_dev_t **out, const accel_cfg_t *cfg)
         accel_dev_close(d);
         return ACCEL_E_NOMEM;
     }
-    accel_model_init(&d->hw, d->regs, irq_trampoline, d);
+    accel_model_init(&d->hw, d->regs, d->own_regs ? irq_trampoline : raise_line, d);
     hal_irq_set_handler(irq_trampoline, d);
     dma_init(&d->dma, 64);
     d->next_tag = 1;
