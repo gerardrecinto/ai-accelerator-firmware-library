@@ -16,7 +16,7 @@ ENV DEBIAN_FRONTEND=noninteractive
 RUN apt-get update && apt-get install -y --no-install-recommends \
         build-essential clang clang-tidy clang-format llvm lld libclang-rt-18-dev cmake ninja-build make \
         gcc-arm-none-eabi binutils-arm-none-eabi libnewlib-arm-none-eabi \
-        qemu-system-arm gdb gdb-multiarch cppcheck gcovr \
+        gcc-riscv64-unknown-elf qemu-system-arm qemu-system-misc gdb gdb-multiarch cppcheck gcovr \
         libcmocka-dev libgtest-dev python3 python3-pytest python3-django git file valgrind ca-certificates \
     && rm -rf /var/lib/apt/lists/*
 ENV PATH="/usr/lib/llvm-18/bin:${PATH}"

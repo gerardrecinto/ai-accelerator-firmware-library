@@ -14,4 +14,4 @@ If it is red, say which lane in the pull request.
 - Keep claims checkable. If you add a number to a doc, say which command prints it.
 - Commit messages: one line, what changed, plain words.
 
-Ideas that would help: a Klocwork or Parasoft report importer for the dashboard, a RISC-V QEMU target, a custom QEMU device for the engine, x86_64 CI results, a Gerrit trigger example.
+Ideas that would help: a Klocwork or Parasoft report importer for the dashboard, a custom QEMU device for the engine, x86_64 CI results, a Gerrit trigger example.

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: Apache-2.0
 # One entry point for every CI lane. Jenkins calls this, so does a human.
-#   tools/lanes.sh api|unit|asan|tsan|gcov|llvm|tidy|cppcheck|qemu|perf|all
+#   tools/lanes.sh api|modules|unit|asan|tsan|gcov|llvm|tidy|cppcheck|qemu|matrix|perf|all
 set -euo pipefail
 cd "$(dirname "$0")/.."
 OUT=${OUT:-artifacts}
@@ -73,6 +73,18 @@ lane_qemu() {
     python3 tools/qemu_run.py build/qemu/hwtest.elf --timeout 20 --capture "$OUT/hwtest.log" | grep -v "^\[fw\]"
 }
 
+# the same firmware and tests for two CPUs, each built by GCC and by Clang with LLD
+lane_matrix() {
+    local t c d
+    for t in arm riscv; do for c in gcc clang; do
+        d=build/matrix/$t-$c
+        make -s fw TARGET=$t TOOLCHAIN=$c BUILD=$d >/dev/null
+        printf '%-12s ' "$t-$c"
+        python3 tools/qemu_run.py $d/hwtest.elf --timeout 20 --capture "$OUT/hwtest-$t-$c.log" | grep -E 'FAIL|HWTEST:'
+    done; done
+    llvm-size build/matrix/*/hwtest.elf
+}
+
 lane_perf() {
     cfg build/perf -DCMAKE_BUILD_TYPE=Release
     mkdir -p "$OUT/perf"
@@ -86,7 +98,7 @@ lane_api() { python3 tools/sdk.py api-check; }
 
 case "${1:-all}" in
     unit) lane_unit ;; asan) lane_asan ;; tsan) lane_tsan ;; gcov) lane_gcov ;;
-    llvm) lane_llvm ;; api) lane_api ;; modules) lane_modules ;; tidy) lane_tidy ;; cppcheck) lane_cppcheck ;; qemu) lane_qemu ;; perf) lane_perf ;;
-    all) for l in api modules unit asan tsan gcov llvm tidy cppcheck qemu perf; do echo "=== lane: $l"; "lane_$l"; done ;;
+    llvm) lane_llvm ;; api) lane_api ;; modules) lane_modules ;; tidy) lane_tidy ;; cppcheck) lane_cppcheck ;; qemu) lane_qemu ;; matrix) lane_matrix ;; perf) lane_perf ;;
+    all) for l in api modules unit asan tsan gcov llvm tidy cppcheck qemu matrix perf; do echo "=== lane: $l"; "lane_$l"; done ;;
     *) echo "unknown lane: $1" >&2; exit 2 ;;
 esac

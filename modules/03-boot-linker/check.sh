@@ -8,7 +8,7 @@ command -v arm-none-eabi-gcc >/dev/null || { echo "needs the ARM toolchain: run 
 out=$(mktemp -d)
 arm-none-eabi-gcc -mcpu=cortex-m3 -mthumb -std=c11 -g -Os -Wall -Wextra -I../../components/control-fw/include \
     -nostartfiles -specs=nano.specs -specs=nosys.specs -T../../platform/qemu-mps2/linker.ld -Wl,--gc-sections \
-    "$v/startup.c" app.c ../../platform/qemu-mps2/hal_qemu.c -o "$out/boot.elf" || exit 1
+    "$v/startup.c" app.c ../../platform/qemu-mps2/hal_qemu.c ../../platform/common/hal_print.c -o "$out/boot.elf" || exit 1
 timeout 20 qemu-system-arm -M mps2-an385 -cpu cortex-m3 -nographic -semihosting-config enable=on,target=native \
     -kernel "$out/boot.elf" | tee "$out/log"
 rc=${PIPESTATUS[0]}

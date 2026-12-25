@@ -14,7 +14,7 @@
 <header class="wrap hero"><div class="hg"><div>
 <span class="eyebrow"><b></b>Real firmware on QEMU. Simulated hardware, said plainly.</span>
 <h1>Firmware, CI/CD and regressions you can <em>break and fix.</em></h1>
-<p class="lead">A simulated AI accelerator SDK: C firmware on a Cortex-M3, a C++ host layer, four versioned components, a known-good SDK pipeline, and 12 modules where something is broken on purpose.</p>
+<p class="lead">A simulated AI accelerator SDK: C firmware for Cortex-M3 and RISC-V, a C++ host layer, four versioned components, a known-good SDK pipeline, and 12 modules where something is broken on purpose.</p>
 <div class="row"><div class="pill"><span>git clone {{REPO}} &amp;&amp; cd ai-accelerator-firmware-library &amp;&amp; docker build -t aiafl:dev . &amp;&amp; docker run --rm --user "$(id -u):$(id -g)" -e HOME=/tmp -v "$PWD":/work aiafl:dev tools/lanes.sh qemu</span><button type="button" data-copy="git clone {{REPO}} && cd ai-accelerator-firmware-library && docker build -t aiafl:dev . && docker run --rm --user &quot;$(id -u):$(id -g)&quot; -e HOME=/tmp -v &quot;$PWD&quot;:/work aiafl:dev tools/lanes.sh qemu">Copy</button></div>
 <a class="btn p" href="{{REPO}}#try-it-two-commands">Run it</a><a class="btn" href="{{REPO}}">Source</a></div></div>
 <div><div class="term rv" id="term"><div class="bar"><i></i><i></i><i></i><div class="tabs"><button type="button" aria-selected="true">qemu-system-arm mps2-an385</button></div></div><pre id="tp" aria-live="polite"></pre></div>
@@ -57,7 +57,7 @@
 <div class="mods">{{MODULES}}</div></div></section>
 
 <section><div class="wrap"><h2 class="rv">What is real and what is not</h2>
-<p class="sub rv" style="max-width:48rem">The accelerator is a C model with an invented register map. It is not any vendor's chip. QEMU runs a real Cortex-M3 with real startup code, vector table, UART and interrupt controller, but QEMU is not cycle accurate, so this repo reports no timing for the target. Target coverage is function-level. The Jenkinsfiles have not run on a live Jenkins; every command they call has. Verified in an Ubuntu 24.04 arm64 container. <a href="{{REPO}}/blob/main/docs/LIMITATIONS.md">Full list</a>.</p></div></section>
+<p class="sub rv" style="max-width:48rem">The accelerator is a C model with an invented register map. It is not any vendor's chip. The firmware boots on QEMU as real Cortex-M3 and RISC-V code, with its own startup code, UART and interrupt controller, but QEMU is not cycle accurate, so this repo reports no timing for the target. Target coverage is function-level. The Jenkinsfiles have not run on a live Jenkins; every command they call has. Verified in an Ubuntu 24.04 arm64 container. <a href="{{REPO}}/blob/main/docs/LIMITATIONS.md">Full list</a>.</p></div></section>
 </main>
 <footer><div class="wrap">Apache-2.0. Page generated from the repo by <span class="mono">tools/build_site.py</span>. <a href="{{REPO}}">Source</a></div></footer>
 <script>{{COMMON}}</script>

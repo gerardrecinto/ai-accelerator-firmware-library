@@ -19,7 +19,7 @@ flowchart TD
 ```
 
 ## The idea
-Before `main()` runs, something has to build the C world. The CPU loads the stack pointer and jumps to the reset handler. That handler copies initialised globals from flash to RAM (`.data`), zeroes `.bss`, sets up the hardware and calls main. The linker script decides where each section lives: `platform/qemu-mps2/linker.ld`. Skip the `.data` copy and every initialised global reads as 0.
+Before `main()` runs, something has to build the C world. The CPU loads the stack pointer and jumps to the reset handler. That handler copies initialised globals from flash to RAM (`.data`), zeroes `.bss`, sets up the hardware and calls main. The linker script decides where each section lives: `platform/qemu-mps2/linker.ld`. Skip the `.data` copy and every initialised global reads as 0. RISC-V has no vector table, so its startup sets the stack pointer itself: compare `platform/qemu-virt-rv32/startup.c`.
 
 **Memory aid:** **RDB**: **R**eset vector, **D**ata copy, **B**ss zero. Then main.
 
